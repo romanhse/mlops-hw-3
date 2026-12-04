@@ -1,0 +1,92 @@
+{
+  "before": {
+    "utc": "2026-12-04T13:58:11.334619+00:00",
+    "project": "nimbusdesk-hw3",
+    "processes": {
+      "agent": {
+        "pid": 1731959,
+        "state": "S",
+        "owned": true,
+        "running": true
+      },
+      "viewer": {
+        "pid": 1682235,
+        "state": "S",
+        "owned": true,
+        "running": true
+      },
+      "domain": {
+        "pid": 1682233,
+        "state": "S",
+        "owned": true,
+        "running": true
+      },
+      "model": {
+        "pid": 1682219,
+        "state": "R",
+        "owned": true,
+        "running": true
+      },
+      "postgres": {
+        "pid": 1681042,
+        "state": "S",
+        "owned": true,
+        "running": true
+      }
+    },
+    "listening": {
+      "agent": true,
+      "domain": true,
+      "model": true,
+      "viewer": true
+    },
+    "postgres_socket": true,
+    "model_gpu_allocations_mib": [
+      3916
+    ]
+  },
+  "after": {
+    "utc": "2026-12-04T14:00:54.950038+00:00",
+    "project": "nimbusdesk-hw3",
+    "processes": {
+      "agent": {
+        "pid": 1731959,
+        "state": null,
+        "owned": false,
+        "running": false
+      },
+      "viewer": {
+        "pid": 1682235,
+        "state": null,
+        "owned": false,
+        "running": false
+      },
+      "domain": {
+        "pid": 1682233,
+        "state": null,
+        "owned": false,
+        "running": false
+      },
+      "model": {
+        "pid": 1682219,
+        "state": null,
+        "owned": false,
+        "running": false
+      },
+      "postgres": {
+        "pid": null,
+        "state": null,
+        "owned": false,
+        "running": false
+      }
+    },
+    "listening": {
+      "agent": false,
+      "domain": false,
+      "model": false,
+      "viewer": false
+    },
+    "postgres_socket": false,
+    "model_gpu_allocations_mib": []
+  }
+}
