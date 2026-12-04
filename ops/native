@@ -1,0 +1,98 @@
+#!/usr/bin/env bash
+# Профиль без Docker для учебного Unix-сервера. Все процессы принадлежат проекту.
+set -euo pipefail
+umask 077
+cd "$(dirname "$0")/.."
+ROOT="$PWD"
+BASE="${NIMBUS_HOME:-$(dirname "$ROOT")}"
+RUN="$BASE/run"
+mkdir -p "$RUN" "$RUN/socket"
+PY="${NIMBUS_PYTHON:-$BASE/venv/bin/python}"
+PG_BIN="${NIMBUS_PG_BIN:-$BASE/packages/pgdist/pgserver/pginstall/bin}"
+"$PY" ops/init_env.py
+set -a
+. ./.env
+set +a
+port_base="${NIMBUS_PORT_BASE:-24530}"
+[[ "$port_base" =~ ^[0-9]+$ ]] && (( port_base >= 1024 && port_base <= 65529 )) || exit 2
+agent_port=$((port_base+1))
+domain_port=$((port_base+2))
+model_port=$((port_base+3))
+pg_port=$((port_base+4))
+viewer_port=$((port_base+5))
+export DATABASE_URL="postgresql://nimbus@/postgres?host=$RUN/socket&port=$pg_port"
+export NIMBUS_DOMAIN_URL="http://127.0.0.1:$domain_port"
+export NIMBUS_VIEWER_URL="http://127.0.0.1:$viewer_port"
+export NIMBUS_MODEL_URL="${NIMBUS_MODEL_URL:-http://127.0.0.1:$model_port/v1}"
+export NIMBUS_AGENT_URL="http://127.0.0.1:$agent_port"
+export NIMBUS_MODEL_PORT="$model_port"
+export NIMBUS_API_URL="$NIMBUS_AGENT_URL"
+export NIMBUS_BASE_URL="$NIMBUS_AGENT_URL"
+export NIMBUS_MODEL="Qwen3-1.7B"
+LLAMA_API_KEY="$("$PY" -c 'import hmac,os;print(hmac.digest(os.environ["NIMBUS_SERVICE_KEY"].encode(), b"private-llama-server-v1", "sha256").hex())')"
+export LLAMA_API_KEY NIMBUS_MODEL_API_KEY="${NIMBUS_MODEL_API_KEY:-$LLAMA_API_KEY}"
+export PYTHONPATH="$ROOT"
+export NIMBUS_CONFIG="${NIMBUS_CONFIG:-baseline}"
+start() {
+  local name="$1" pidfile="$RUN/$1.pid"
+  shift
+  if [[ -s "$pidfile" ]] && kill -0 "$(cat "$pidfile")" 2>/dev/null; then return; fi
+  nohup "$@" >>"$RUN/$name.log" 2>&1 </dev/null &
+  echo "$!" >"$pidfile"
+}
+stop() {
+  local f="$RUN/$1.pid"
+  if [[ -s "$f" ]]; then
+    local pid
+    pid="$(cat "$f")"
+    if kill -0 "$pid" 2>/dev/null && [[ -r "/proc/$pid/environ" ]] && tr '\0' '\n' <"/proc/$pid/environ" | grep -Fxq "NIMBUS_PROCESS_DIR=$RUN"; then
+      kill "$pid" || true
+      for _ in {1..100}; do if ! kill -0 "$pid" 2>/dev/null; then break; fi; sleep .1; done
+    fi
+  fi
+}
+export NIMBUS_PROCESS_DIR="$RUN"
+pg_up() {
+  if [[ ! -s "$RUN/pg/PG_VERSION" ]]; then
+    "$PG_BIN/initdb" -D "$RUN/pg" -U nimbus --auth-local=trust --auth-host=reject --encoding=UTF8 --no-locale >/dev/null
+  fi
+  if ! "$PG_BIN/pg_ctl" -D "$RUN/pg" status >/dev/null; then
+    "$PG_BIN/pg_ctl" -D "$RUN/pg" -o "-h '' -p $pg_port -k '$RUN/socket' -c unix_socket_permissions=0700" -l "$RUN/pg.log" -w start
+  fi
+}
+api() {
+  start "$1" "$PY" -m uvicorn "$2" --host 127.0.0.1 --port "$3" --no-access-log
+}
+case "${1:-}" in
+  db) pg_up ;;
+  model|restart-model)
+    if [[ "$1" == restart-model ]]; then stop model; fi
+    export LLAMA_SERVER="${LLAMA_SERVER:-$BASE/packages/llama-server}" NIMBUS_GGUF="${NIMBUS_GGUF:-$BASE/packages/qwen.gguf}"
+    : "${CUDA_VISIBLE_DEVICES:?Укажите одну GPU}"
+    start model bash "$ROOT/ops/start_model.sh"
+    ;;
+  up)
+    pg_up
+    "$PY" -c 'from nimbus.storage import seed; seed("main")'
+    if [[ -s "$RUN/agent-config" && "$(cat "$RUN/agent-config")" != "$NIMBUS_CONFIG" ]]; then stop agent; fi
+    api domain nimbus.domain:app "$domain_port"
+    api agent nimbus.agent:app "$agent_port"
+    echo "$NIMBUS_CONFIG" >"$RUN/agent-config"
+    api viewer nimbus.viewer:app "$viewer_port"
+    ;;
+  restart-agent)
+    stop agent
+    api agent nimbus.agent:app "$agent_port"
+    echo "$NIMBUS_CONFIG" >"$RUN/agent-config"
+    ;;
+  down)
+    stop viewer; stop agent; stop domain; stop model
+    "$PG_BIN/pg_ctl" -D "$RUN/pg" -m fast -w stop || true
+    ;;
+  exec)
+    shift
+    export PATH="$(dirname "$PY"):$PATH"
+    exec "$@"
+    ;;
+  *) echo "ops/native db|model|up|restart-agent|down|exec КОМАНДА ..." >&2; exit 2 ;;
+esac

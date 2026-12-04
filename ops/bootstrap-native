@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Пользовательская установка PostgreSQL и Python-зависимостей для Linux x86_64.
+set -euo pipefail
+umask 077
+cd "$(dirname "$0")/.."
+base="${NIMBUS_HOME:-$(dirname "$PWD")}"
+pkg="$base/packages"
+mkdir -p "$pkg" "$base/run"
+[[ "$(uname -sm)" == "Linux x86_64" ]] || { echo "Для этой платформы используйте Compose." >&2; exit 2; }
+if [[ ! -x "$base/venv/bin/python" ]]; then "${PYTHON:-python3}" -m venv "$base/venv"; fi
+"$base/venv/bin/python" -m pip install -q -r requirements.txt
+if [[ ! -x "$pkg/pgdist/pgserver/pginstall/bin/pg_ctl" ]]; then
+  curl -fsSL --retry 3 'https://files.pythonhosted.org/packages/cf/f1/c9d717f66d2e4a27801577e1ae233c25aa88db875c586ac3ebe7d73b6b75/pgserver-0.1.4-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl' -o "$pkg/pgserver.whl"
+  (cd "$pkg"; echo '1a5d07c61d51f2abfef4ef61e2ef5cd014b994f7e09de8d3c140d2cf370e84a8  pgserver.whl' | sha256sum -c -)
+  unzip -qo "$pkg/pgserver.whl" -d "$pkg/pgdist"
+fi
+"$base/venv/bin/python" ops/init_env.py
