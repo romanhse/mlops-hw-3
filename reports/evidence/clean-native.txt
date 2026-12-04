@@ -1,0 +1,32 @@
+Clean checkout 3165c6bed745694ae8cd870c0cef956fa0b5170b90acefa143e554de747ce06e; 2026-12-04T11:46:51Z
+pgserver.whl: OK
+python3 ops/init_env.py
+NIMBUS_CONFIG=baseline ops/native up
+waiting for server to start.... done
+server started
+ops/native exec python ops/health.py
+Agent: {'status': 'ok', 'postgres': True, 'domain': True, 'llm': True} Trace viewer: 200
+ops/native exec python -c 'from nimbus.storage import seed; seed("main")'
+ops/native exec python -c 'from nimbus.storage import seed; seed("main")'
+Persisted clean_check for alice
+ops/native down
+waiting for server to shut down.... done
+server stopped
+python3 ops/init_env.py
+NIMBUS_CONFIG=baseline ops/native up
+waiting for server to start.... done
+server started
+Memory survived down/up
+ops/native exec python -m pytest -q
+............................                                             [100%]
+=============================== warnings summary ===============================
+../venv/lib/python3.14/site-packages/starlette/testclient.py:45
+  /home/golubeval/nimbusdesk-hw3/clean-check-oU7o8Q9a/venv/lib/python3.14/site-packages/starlette/testclient.py:45: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+28 passed, 1 warning in 7.60s
+ops/native down
+waiting for server to shut down.... done
+server stopped
+Clean-check complete 2026-12-04T11:47:18Z

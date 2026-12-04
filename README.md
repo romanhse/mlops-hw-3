@@ -50,6 +50,7 @@ ops/native exec python -m nimbus.client --session first chat 'Каков лим�
 ## Состав работы
 
 - `reports/REPORT.md` - результаты эксперимента, нагрузка, решение о выпуске и ограничения.
+- `reports/QUALITATIVE_AUDIT.md` - разбор 12 конкретных ответов и расхождений с автоматической оценкой.
 - `reports/PROTOCOL.md` - гипотеза и критерии, записанные до итоговой оценки.
 - `reports/DEMO.md` - сценарий живого показа с командами.
 - `reports/TRACE_REVIEW.md` и `reports/evidence/` - разбор запросов, сохранение состояния, проверка повтора и откат.

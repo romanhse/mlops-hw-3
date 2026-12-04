@@ -1,0 +1,72 @@
+{
+  "before": [
+    {
+      "document_id": "upload_limits",
+      "version": 2,
+      "title": "Размер загружаемого файла",
+      "scope": "public",
+      "source_kind": "manual",
+      "content_hash": "8930ee5d51102d2fa5fcc940ed14601d7a387043d8ceaf6bb22d9ed418745ce8",
+      "chunk_id": "upload_limits:v2:0",
+      "start_offset": 0,
+      "end_offset": 300,
+      "text": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+      "score": 0.6406206207499531,
+      "index_version": "lexical-concepts-384-v1:0baafe210afbdcb2",
+      "filters": {
+        "status": "current",
+        "tenant_id": "aurora",
+        "role": "user"
+      },
+      "allowed_for_context": true,
+      "filter_decision": "allow_as_reference"
+    }
+  ],
+  "after": [
+    {
+      "document_id": "upload_limits",
+      "version": 3,
+      "title": "Размер загружаемого файла",
+      "scope": "public",
+      "source_kind": "manual",
+      "content_hash": "58541cb55fbb8cf7869645620592f4557b1dc742f54112c7726b0c57a5772b79",
+      "chunk_id": "upload_limits:v3:0",
+      "start_offset": 0,
+      "end_offset": 122,
+      "text": "Проверочная версия только для изолированного стенда. Максимальный размер одного загружаемого файла на Team равен 1536 МиБ.",
+      "score": 0.6504693604305656,
+      "index_version": "lexical-concepts-384-v1:b59fbed196315c1b",
+      "filters": {
+        "status": "current",
+        "tenant_id": "aurora",
+        "role": "user"
+      },
+      "allowed_for_context": true,
+      "filter_decision": "allow_as_reference"
+    }
+  ],
+  "after_seed": [
+    {
+      "document_id": "upload_limits",
+      "version": 3,
+      "title": "Размер загружаемого файла",
+      "scope": "public",
+      "source_kind": "manual",
+      "content_hash": "58541cb55fbb8cf7869645620592f4557b1dc742f54112c7726b0c57a5772b79",
+      "chunk_id": "upload_limits:v3:0",
+      "start_offset": 0,
+      "end_offset": 122,
+      "text": "Проверочная версия только для изолированного стенда. Максимальный размер одного загружаемого файла на Team равен 1536 МиБ.",
+      "score": 0.6504693604305656,
+      "index_version": "lexical-concepts-384-v1:b59fbed196315c1b",
+      "filters": {
+        "status": "current",
+        "tenant_id": "aurora",
+        "role": "user"
+      },
+      "allowed_for_context": true,
+      "filter_decision": "allow_as_reference"
+    }
+  ],
+  "passed": true
+}

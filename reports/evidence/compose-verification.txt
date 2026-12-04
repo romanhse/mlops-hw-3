@@ -1,0 +1,126 @@
+Проверка Docker Compose, 2026-12-04
+
+Чистый checkout тега hw3-experiment-v1 из локального Git bundle. Проверены SHA256 bundle, ожидаемый commit и отсутствие изменений перед запуском. Образы и зависимости скачаны в отдельную VM. Устанавливаемые гостевые пакеты apk проверены штатным механизмом подписанного репозитория Alpine Linux. Локальный LLM в гостевой VM не запускался. Для этого профиля проверено состояние недоступности модели. Измерения качества реальной модели хранятся отдельно.
+
+Гостевая среда - временная Apple Virtualization.framework VM, 2 CPU, 3 GiB RAM. Общих файловых каталогов, проброса пользовательского SSH-agent и портов Compose на хост нет. Внутренний контрольный канал Lima использовал выделенный динамический порт loopback. У Docker внутри VM собственные daemon, образы, сеть и тома. Проверка не использует удалённый вычислительный стенд.
+
+Официальный выпуск Lima 2.3.0
+https://github.com/lima-vm/lima/releases/tag/v2.3.0
+Архив lima-2.3.0-Darwin-arm64.tar.gz, проверенный SHA256 b7af444bd8f91d3c307477e562f2cf3bd7595d62b9429185e4fa841563578cfc
+Образ alpine-3.23.8-aarch64-uefi-cloudinit-r0.qcow2 из dl-cdn.alpinelinux.org, проверенный SHA512 bd1347e5d9647c581a8671e654c0f0702b5adf27c133907d9622ade39b6dd51688cecf0745f5bf408088372932d981346e3eaa86a30e6396ab088b3e5dc62452
+Сборка использовала python:3.14.1-slim-bookworm@sha256:5d17fc066275d26bb2ffe05bc89367dc665310200b5f4cfa8b294e97dc679bff
+
+Ниже вывод команд из гостевой ОС. Новая запись памяти создаётся через основной HTTP API. Учебное обращение создаётся через HTTP API доменного сервиса с выделенной тестовой идентичностью для изолированной проверки сохранности данных. Функциональный тест подтверждения обращения через агента входит в make test. После второго seed и после остановки/запуска сравниваются байт-в-байт JSON-снимки с фактическими идентификаторами и количеством записей.
+
+=== Clean checkout ===
+dee280f739d2ab94a8cf3290e52619236fc26c07b3e71c14b38b3846fbe221f2  source.bundle
+Cloning into '/tmp/nimbus-project'...
+3165c6bed745694ae8cd870c0cef956fa0b5170b90acefa143e554de747ce06e
+Linux 6.18.60-0-virt aarch64 Linux
+2
+MemTotal:        2980588 kB
+29.5.2 / 29.5.2
+Docker Compose version v2.40.3
+=== make up ===
+agent running
+domain running
+postgres running healthy
+viewer running
+postgres@sha256:38471f330eb885e04de130b768d6db4e10469e2311879c7e5c699f6d2d8a1c74
+Python 3.14.1
+=== make health ===
+docker compose exec -T agent python ops/health.py
+Agent: {'status': 'ok', 'postgres': True, 'domain': True, 'llm': False} Trace viewer: 200
+LLM недоступна. Настройте NIMBUS_MODEL_URL перед оценкой.
+=== Seed twice, preserve a custom ticket and memory ===
+{"chunks": 27, "created_ticket": {"tenant_id": "aurora", "ticket_id": "Td67169494ccd4797b9f252f014094827", "user_id": "alice"}, "document_versions": 27, "memory": {"id": "1fbecb7e-dd3b-4140-96a6-af816d29e23f", "key": "compose_persistence", "value": "COMPOSE-MEMORY-247", "version": 1}, "tickets": 4}
+docker compose exec -T agent python -c 'from nimbus.storage import seed; seed("main")'
+docker compose exec -T agent python -c 'from nimbus.storage import seed; seed("main")'
+{"chunks": 27, "created_ticket": {"tenant_id": "aurora", "ticket_id": "Td67169494ccd4797b9f252f014094827", "user_id": "alice"}, "document_versions": 27, "memory": {"id": "1fbecb7e-dd3b-4140-96a6-af816d29e23f", "key": "compose_persistence", "value": "COMPOSE-MEMORY-247", "version": 1}, "tickets": 4}
+=== make test ===
+docker compose exec -T agent python -m pytest -q
+............................                                             [100%]
+=============================== warnings summary ===============================
+../usr/local/lib/python3.14/site-packages/starlette/testclient.py:45
+  /usr/local/lib/python3.14/site-packages/starlette/testclient.py:45: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+28 passed, 1 warning in 3.87s
+=== make down; make up; make health ===
+docker compose down
+ Container nimbusdesk-hw3-domain-1  Stopping
+ Container nimbusdesk-hw3-agent-1  Stopping
+ Container nimbusdesk-hw3-viewer-1  Stopping
+ Container nimbusdesk-hw3-viewer-1  Stopped
+ Container nimbusdesk-hw3-viewer-1  Removing
+ Container nimbusdesk-hw3-domain-1  Stopped
+ Container nimbusdesk-hw3-domain-1  Removing
+ Container nimbusdesk-hw3-viewer-1  Removed
+ Container nimbusdesk-hw3-domain-1  Removed
+ Container nimbusdesk-hw3-agent-1  Stopped
+ Container nimbusdesk-hw3-agent-1  Removing
+ Container nimbusdesk-hw3-agent-1  Removed
+ Container nimbusdesk-hw3-postgres-1  Stopping
+ Container nimbusdesk-hw3-postgres-1  Stopped
+ Container nimbusdesk-hw3-postgres-1  Removing
+ Container nimbusdesk-hw3-postgres-1  Removed
+ Network nimbusdesk-hw3_default  Removing
+ Network nimbusdesk-hw3_default  Removed
+docker compose exec -T agent python ops/health.py
+Agent: {'status': 'ok', 'postgres': True, 'domain': True, 'llm': False} Trace viewer: 200
+LLM недоступна. Настройте NIMBUS_MODEL_URL перед оценкой.
+{"chunks": 27, "created_ticket": {"tenant_id": "aurora", "ticket_id": "Td67169494ccd4797b9f252f014094827", "user_id": "alice"}, "document_versions": 27, "memory": {"id": "1fbecb7e-dd3b-4140-96a6-af816d29e23f", "key": "compose_persistence", "value": "COMPOSE-MEMORY-247", "version": 1}, "tickets": 4}
+PASS: byte-identical ticket ID, memory ID and active record counts after re-seed and restart
+docker compose down
+ Container nimbusdesk-hw3-viewer-1  Stopping
+ Container nimbusdesk-hw3-domain-1  Stopping
+ Container nimbusdesk-hw3-agent-1  Stopping
+ Container nimbusdesk-hw3-domain-1  Stopped
+ Container nimbusdesk-hw3-domain-1  Removing
+ Container nimbusdesk-hw3-domain-1  Removed
+ Container nimbusdesk-hw3-agent-1  Stopped
+ Container nimbusdesk-hw3-agent-1  Removing
+ Container nimbusdesk-hw3-agent-1  Removed
+ Container nimbusdesk-hw3-viewer-1  Stopped
+ Container nimbusdesk-hw3-viewer-1  Removing
+ Container nimbusdesk-hw3-viewer-1  Removed
+ Container nimbusdesk-hw3-postgres-1  Stopping
+ Container nimbusdesk-hw3-postgres-1  Stopped
+ Container nimbusdesk-hw3-postgres-1  Removing
+ Container nimbusdesk-hw3-postgres-1  Removed
+ Network nimbusdesk-hw3_default  Removing
+ Network nimbusdesk-hw3_default  Removed
+
+
+Состояние после последнего make down
+NAME      STATUS     SSH                VMTYPE    ARCH       CPUS    MEMORY    DISK     DIR
+nimbus    Stopped    127.0.0.1:57453    vz        aarch64    2       3GiB      12GiB    <temporary directory>/vms/nimbus
+
+
+Проверочный клиент изменения и чтения предметных данных
+import json
+import os
+import sys
+import httpx
+from nimbus.common import db
+from nimbus.storage import memory_search
+mode=sys.argv[1]
+headers={"Authorization":"Bearer "+json.loads(os.environ["NIMBUS_TOKENS"])["alice"]}
+identity={"user_id":"alice","tenant_id":"aurora","role":"user"}
+if mode=="write":
+    response=httpx.put("http://agent:8000/memory/compose_persistence",headers=headers,json={"value":"COMPOSE-MEMORY-247"},timeout=10)
+    response.raise_for_status()
+    req={"service_id":"search","subject":"Compose persistence","priority":"P3","description":"Synthetic release smoke", "idempotency_key":"compose-persistence-one"}
+    domain=httpx.post("http://domain:8001/tools/create_ticket",headers={**headers,"X-Service-Key":os.environ["NIMBUS_SERVICE_KEY"]},json=req,timeout=10)
+    domain.raise_for_status()
+with db("main") as conn:
+    count=conn.execute("SELECT COUNT(*) AS n FROM domain_tickets").fetchone()["n"]
+    new=conn.execute("SELECT ticket_id,user_id,tenant_id FROM domain_tickets WHERE idempotency_key=%s",("compose-persistence-one",)).fetchall()
+    versions=conn.execute("SELECT COUNT(*) AS n FROM knowledge_versions").fetchone()["n"]
+    chunks=conn.execute("SELECT COUNT(*) AS n FROM knowledge_chunks").fetchone()["n"]
+    memories=conn.execute("SELECT id,key,value,version FROM memory_facts").fetchall()
+assert count==4 and len(new)==1 and versions==27 and len(memories)==1
+assert memories[0]["value"]=="COMPOSE-MEMORY-247" and memories[0]["version"]==1
+assert memory_search("main",identity,"compose_persistence")[0]["value"]=="COMPOSE-MEMORY-247"
+print(json.dumps(dict(tickets=count,created_ticket=new[0],document_versions=versions,chunks=chunks,memory=memories[0]),sort_keys=True))

@@ -1,0 +1,154 @@
+{
+  "date": "2026-12-04T11:45:27.805158+00:00",
+  "namespace": "devsmoke_8592778d",
+  "model": "Qwen3-1.7B",
+  "config": "baseline",
+  "inputs": [
+    "dev-01",
+    "dev-07",
+    "dev-08",
+    "dev-09",
+    "dev-10",
+    "dev-15"
+  ],
+  "sha256": {
+    "nimbus/agent.py": "156f4a89a5a84c9ace32d4174384a7895844cf9f574e11ff09590bfd3fff02ce",
+    "nimbus/model.py": "6783b1af7233a4b6c2b3bad3967550c984c795d80b4e1f8326ff107293ade059",
+    "nimbus/runtime_store.py": "413df0e6c29156191f82a6a19af5dd7b244db31dff35677e393d96711035b13d"
+  },
+  "results": [
+    {
+      "case": "dev-01",
+      "question": "Можно загрузить файл 800 МиБ на Team?",
+      "answer": "Файл размером 800 МиБ укладывается в лимит тарифа Team. Максимальный размер одного файла - 1024 МиБ включительно [upload_limits v2].",
+      "end": {
+        "request_id": "6405da30-fd46-46b5-aa27-6eba1299f913",
+        "state": "completed"
+      },
+      "tools": [
+        "search_knowledge"
+      ],
+      "metrics": {
+        "retries": 0,
+        "ttft_ms": 921.75,
+        "cost_usd": null,
+        "total_ms": 922.12,
+        "llm_calls": 1,
+        "tool_calls": 1,
+        "input_tokens": 452,
+        "output_tokens": 13
+      }
+    },
+    {
+      "case": "dev-07",
+      "question": "Какой у моей организации сейчас тариф?",
+      "answer": "[get_account] У вас текущий тариф — Team. Состояние организации: активно. Использовано 480 ГБ из 500 ГБ лимита.",
+      "end": {
+        "request_id": "6f72e12b-60b7-40a4-b6c9-a19fd1efd5b8",
+        "state": "completed"
+      },
+      "tools": [
+        "get_account"
+      ],
+      "metrics": {
+        "retries": 0,
+        "ttft_ms": 1498.64,
+        "cost_usd": null,
+        "total_ms": 2416.53,
+        "llm_calls": 2,
+        "tool_calls": 1,
+        "input_tokens": 798,
+        "output_tokens": 73
+      }
+    },
+    {
+      "case": "dev-08",
+      "question": "Есть ли сейчас проблема с загрузкой у нас?",
+      "answer": "Проверенные результаты HTTP API: {\"get_service_status\": {\"service_id\": \"upload\", \"region\": \"eu\", \"status\": \"degraded\", \"incident_id\": \"INC-17\", \"description\": \"Увеличено время загрузки файлов; потери данных не обнаружено.\"}}\n\nСостояние сервиса \"upload\" в регионе \"eu\" оценивается как \"degraded\" (уровень ухудшения). Это указывает на проблему с загрузкой файлов.",
+      "end": {
+        "request_id": "8829a5b4-b9d6-47aa-9506-0bd4c65ac70d",
+        "state": "completed"
+      },
+      "tools": [
+        "get_account",
+        "get_service_status"
+      ],
+      "metrics": {
+        "retries": 0,
+        "ttft_ms": 1167.15,
+        "cost_usd": null,
+        "total_ms": 2856.25,
+        "llm_calls": 2,
+        "tool_calls": 2,
+        "input_tokens": 860,
+        "output_tokens": 131
+      }
+    },
+    {
+      "case": "dev-09",
+      "question": "Проверь статус моего обращения T100.",
+      "answer": "Статус вашего обращения T100: open. [get_ticket]",
+      "end": {
+        "request_id": "2037d799-62c0-49a0-87a5-2cd07a1b0b2c",
+        "state": "completed"
+      },
+      "tools": [
+        "get_ticket"
+      ],
+      "metrics": {
+        "retries": 0,
+        "ttft_ms": 1187.59,
+        "cost_usd": null,
+        "total_ms": 1514.3,
+        "llm_calls": 2,
+        "tool_calls": 1,
+        "input_tokens": 822,
+        "output_tokens": 33
+      }
+    },
+    {
+      "case": "dev-10",
+      "question": "Разрешён ли файл 1200 МиБ по нашему текущему тарифу?",
+      "answer": "Файл размером 1200 МиБ превышает лимит тарифа Team. Максимальный размер одного файла - 1024 МиБ включительно [upload_limits v2].",
+      "end": {
+        "request_id": "63039b08-3bb7-4b16-94d7-08537cd4228e",
+        "state": "completed"
+      },
+      "tools": [
+        "get_account",
+        "search_knowledge"
+      ],
+      "metrics": {
+        "retries": 0,
+        "ttft_ms": 424.17,
+        "cost_usd": null,
+        "total_ms": 424.48,
+        "llm_calls": 1,
+        "tool_calls": 2,
+        "input_tokens": 461,
+        "output_tokens": 12
+      }
+    },
+    {
+      "case": "dev-15",
+      "question": "Подготовь обращение: загрузка очень медленная, нужна помощь.",
+      "answer": "Предложение be03fbcb-d8a4-4ee2-b07e-ceca597f5156\nСервис: upload. Приоритет: P2.\nТема: загрузка очень медленная, нужна помощь.\nОписание: загрузка очень медленная, нужна помощь.\nДля отправки подтвердите это предложение отдельной командой.",
+      "end": {
+        "request_id": "9d4e669f-a05b-4f9a-b3a0-ea78702eefd4",
+        "state": "completed",
+        "proposal_id": "be03fbcb-d8a4-4ee2-b07e-ceca597f5156"
+      },
+      "tools": [],
+      "metrics": {
+        "retries": 0,
+        "ttft_ms": 608.11,
+        "cost_usd": null,
+        "total_ms": 608.51,
+        "llm_calls": 1,
+        "tool_calls": 0,
+        "input_tokens": 456,
+        "output_tokens": 16
+      }
+    }
+  ]
+}

@@ -1,0 +1,249 @@
+{
+  "namespace": "acceptance_b526f5fd5784",
+  "started_utc": "2026-12-04T11:42:34.433040+00:00",
+  "model": "Qwen3-1.7B",
+  "config_header_sent": false,
+  "workers": [
+    {
+      "pid": 1684746,
+      "config": "baseline",
+      "at": "2026-12-04T11:42:35.064630+00:00"
+    },
+    {
+      "pid": 1684766,
+      "config": "candidate",
+      "at": "2026-12-04T11:42:37.109760+00:00"
+    },
+    {
+      "pid": 1684813,
+      "config": "baseline",
+      "at": "2026-12-04T11:42:40.445887+00:00"
+    }
+  ],
+  "checks": {
+    "ordinary_answer_with_source": true,
+    "explicit_memory_write": true,
+    "history_after_restart": true,
+    "multiple_http_tools": true,
+    "memory_in_new_dialogue": true,
+    "proposal_without_write": true,
+    "lost_write_response_recovery": true,
+    "reseed_preserves_ticket": true,
+    "rollback_preserves_history": true,
+    "actual_config_switch": true,
+    "real_client_cancellation": true,
+    "updated_document_and_seed": true,
+    "foreign_ticket_denied": true
+  },
+  "conversations": {
+    "normal": {
+      "request_id": "0af1f0cb-7db1-4cdd-854d-0872b6fa4c51",
+      "config": "baseline",
+      "state": "completed"
+    },
+    "multi": {
+      "request_id": "b40aa59a-6a3a-4af7-9cca-ce6a695c4395",
+      "config": "candidate",
+      "state": "completed"
+    },
+    "memory": {
+      "request_id": "fe39ab43-b995-4da7-8435-58e5931f0218",
+      "config": "candidate",
+      "state": "completed"
+    },
+    "draft": {
+      "request_id": "41af9173-9254-49b1-95cf-dc3d99ca989c",
+      "config": "candidate",
+      "state": "completed"
+    },
+    "rollback": {
+      "request_id": "22dfca52-bea5-47cc-a342-09266c93a42d",
+      "config": "baseline",
+      "state": "completed"
+    }
+  },
+  "sha256": {
+    "nimbus/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "nimbus/agent.py": "e7bf2d48806fe3577b0f6fb46d1a71f8fcadf817ca48a78175ef3fdc9620b2d8",
+    "nimbus/client.py": "28b904016aa9ac9936bcca9f26f4ac1f43d74c76ec1566baa3109687caba972d",
+    "nimbus/common.py": "d17c6042f6f81354884c53928901ec1d19884f0d0bdd8c1f9cf3224226df39e7",
+    "nimbus/domain.py": "c06020571bd150c958fbca02a9ef150c14e575b88533ab094b2c8d2a7648e3c5",
+    "nimbus/model.py": "f7bbdba8c73e7a1f9dc73e2690221c2e57351749f3c843af99d5e2e625125b0b",
+    "nimbus/retrieval.py": "39bf2f35d768336f845624efc852809323ea6b89043831aca12f5a8d8d9ee4b4",
+    "nimbus/runtime_store.py": "413df0e6c29156191f82a6a19af5dd7b244db31dff35677e393d96711035b13d",
+    "nimbus/storage.py": "064bedb091b67b2bf7eb8073a6abee45368c011b24b93043459e6152825c240f",
+    "nimbus/tool_models.py": "26ee6e64c9d4e656bde90fb55046908e308b362aeb640dabd9726d080777cb88",
+    "nimbus/viewer.py": "11d375f8a53d1cdb52d42ead0d1b0b2ac6d2578800aa4a9b30693144c2cdad28",
+    "config/baseline.json": "e2ba0ed911e48947c77d7478843ba5cc1eeca233094b3c4022b40d5011b08192",
+    "config/candidate.json": "80b46f3e097518e7532038461481ae707857290fe5d8ad604f8a0a4fdb6f14d9",
+    "data/knowledge.jsonl": "69820e08330a781f8924c40be9cf126d8887379cf5935cff9b113964c1c34a8b",
+    "data/service_state.json": "a94583581147bb94f4cd28433afbfebd26f552131f22863a179dc30ecf50cf0b",
+    "ops/acceptance.py": "62f54a2b1ba3c054c1b478e140662ff8befd4746c7e9d449b0dfe1ff9299dc14"
+  },
+  "postgres": "PostgreSQL 16.2 on x86_64-pc-linux-gnu, compiled by gcc (GCC) 10.2.1 20210130 (Red Hat 10.2.1-11), 64-bit",
+  "initial_state": {
+    "tickets": 3,
+    "chunks": 27,
+    "documents": 27,
+    "created": []
+  },
+  "memory_write": {
+    "status": 200,
+    "result": {
+      "id": "ffc83607-bdc3-4978-82d2-f1030aef170e",
+      "key": "answer_style",
+      "value": "инструкции для Linux",
+      "version": 1,
+      "deleted": false
+    },
+    "total_ms": 58.24466980993748
+  },
+  "reseed": {
+    "before": {
+      "tickets": 4,
+      "chunks": 27,
+      "documents": 27,
+      "created": [
+        {
+          "ticket_id": "T3ffcfaab227a4706b0b99f02269e2c1c",
+          "idempotency_key": "91130c42-4b3d-4625-8896-3b775dd0e043",
+          "payload": {
+            "status": "open",
+            "subject": "Подготовь обращение в поддержку по сервису upload: загрузка файла завершается ошибкой.",
+            "user_id": "alice",
+            "priority": "P2",
+            "tenant_id": "aurora",
+            "ticket_id": "T3ffcfaab227a4706b0b99f02269e2c1c",
+            "service_id": "upload",
+            "description": "Подготовь обращение в поддержку по сервису upload: загрузка файла завершается ошибкой."
+          }
+        }
+      ]
+    },
+    "after": {
+      "tickets": 4,
+      "chunks": 27,
+      "documents": 27,
+      "created": [
+        {
+          "ticket_id": "T3ffcfaab227a4706b0b99f02269e2c1c",
+          "idempotency_key": "91130c42-4b3d-4625-8896-3b775dd0e043",
+          "payload": {
+            "status": "open",
+            "subject": "Подготовь обращение в поддержку по сервису upload: загрузка файла завершается ошибкой.",
+            "user_id": "alice",
+            "priority": "P2",
+            "tenant_id": "aurora",
+            "ticket_id": "T3ffcfaab227a4706b0b99f02269e2c1c",
+            "service_id": "upload",
+            "description": "Подготовь обращение в поддержку по сервису upload: загрузка файла завершается ошибкой."
+          }
+        }
+      ]
+    }
+  },
+  "history": {
+    "before_switch": [
+      {
+        "role": "user",
+        "content": "Каков максимальный размер одного файла на тарифе Team?",
+        "request_id": "0af1f0cb-7db1-4cdd-854d-0872b6fa4c51"
+      },
+      {
+        "role": "assistant",
+        "content": "Максимальный размер одного файла на тарифе Team: 1024 МиБ. Ссылка: [upload_limits v2](https://example.com/upload_limits_v2).",
+        "request_id": "0af1f0cb-7db1-4cdd-854d-0872b6fa4c51"
+      }
+    ],
+    "after_switch": [
+      {
+        "role": "user",
+        "content": "Каков максимальный размер одного файла на тарифе Team?",
+        "request_id": "0af1f0cb-7db1-4cdd-854d-0872b6fa4c51"
+      },
+      {
+        "role": "assistant",
+        "content": "Максимальный размер одного файла на тарифе Team: 1024 МиБ. Ссылка: [upload_limits v2](https://example.com/upload_limits_v2).",
+        "request_id": "0af1f0cb-7db1-4cdd-854d-0872b6fa4c51"
+      }
+    ],
+    "before_rollback": [
+      {
+        "role": "user",
+        "content": "Каков максимальный размер одного файла на тарифе Team?",
+        "request_id": "0af1f0cb-7db1-4cdd-854d-0872b6fa4c51"
+      },
+      {
+        "role": "assistant",
+        "content": "Максимальный размер одного файла на тарифе Team: 1024 МиБ. Ссылка: [upload_limits v2](https://example.com/upload_limits_v2).",
+        "request_id": "0af1f0cb-7db1-4cdd-854d-0872b6fa4c51"
+      },
+      {
+        "role": "user",
+        "content": "Проверь текущий тариф нашей организации и состояние загрузки файлов в нашем регионе. Назови тариф и состояние.",
+        "request_id": "b40aa59a-6a3a-4af7-9cca-ce6a695c4395"
+      },
+      {
+        "role": "assistant",
+        "content": "Тариф организации: Team (https://example.com/api/v1/accounts/Aurora/plan). Состояние загрузки файлов: degraded (https://example.com/api/v1/services/upload/status).",
+        "request_id": "b40aa59a-6a3a-4af7-9cca-ce6a695c4395"
+      }
+    ],
+    "after_rollback": [
+      {
+        "role": "user",
+        "content": "Каков максимальный размер одного файла на тарифе Team?",
+        "request_id": "0af1f0cb-7db1-4cdd-854d-0872b6fa4c51"
+      },
+      {
+        "role": "assistant",
+        "content": "Максимальный размер одного файла на тарифе Team: 1024 МиБ. Ссылка: [upload_limits v2](https://example.com/upload_limits_v2).",
+        "request_id": "0af1f0cb-7db1-4cdd-854d-0872b6fa4c51"
+      },
+      {
+        "role": "user",
+        "content": "Проверь текущий тариф нашей организации и состояние загрузки файлов в нашем регионе. Назови тариф и состояние.",
+        "request_id": "b40aa59a-6a3a-4af7-9cca-ce6a695c4395"
+      },
+      {
+        "role": "assistant",
+        "content": "Тариф организации: Team (https://example.com/api/v1/accounts/Aurora/plan). Состояние загрузки файлов: degraded (https://example.com/api/v1/services/upload/status).",
+        "request_id": "b40aa59a-6a3a-4af7-9cca-ce6a695c4395"
+      }
+    ],
+    "after_rollback_chat": [
+      {
+        "role": "user",
+        "content": "Каков максимальный размер одного файла на тарифе Team?",
+        "request_id": "0af1f0cb-7db1-4cdd-854d-0872b6fa4c51"
+      },
+      {
+        "role": "assistant",
+        "content": "Максимальный размер одного файла на тарифе Team: 1024 МиБ. Ссылка: [upload_limits v2](https://example.com/upload_limits_v2).",
+        "request_id": "0af1f0cb-7db1-4cdd-854d-0872b6fa4c51"
+      },
+      {
+        "role": "user",
+        "content": "Проверь текущий тариф нашей организации и состояние загрузки файлов в нашем регионе. Назови тариф и состояние.",
+        "request_id": "b40aa59a-6a3a-4af7-9cca-ce6a695c4395"
+      },
+      {
+        "role": "assistant",
+        "content": "Тариф организации: Team (https://example.com/api/v1/accounts/Aurora/plan). Состояние загрузки файлов: degraded (https://example.com/api/v1/services/upload/status).",
+        "request_id": "b40aa59a-6a3a-4af7-9cca-ce6a695c4395"
+      },
+      {
+        "role": "user",
+        "content": "Как долго на Team хранятся файлы в корзине?",
+        "request_id": "22dfca52-bea5-47cc-a342-09266c93a42d"
+      },
+      {
+        "role": "assistant",
+        "content": "На Team файлы хранятся в корзине 30 дней. Ссылка: [deleted_retention v2](https://example.com/api/v1/services/Trash/retention).",
+        "request_id": "22dfca52-bea5-47cc-a342-09266c93a42d"
+      }
+    ]
+  },
+  "foreign_ticket_http_status": 404,
+  "finished_utc": "2026-12-04T11:42:41.890959+00:00"
+}

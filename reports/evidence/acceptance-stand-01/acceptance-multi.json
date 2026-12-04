@@ -1,0 +1,186 @@
+{
+  "question": "Проверь текущий тариф нашей организации и состояние загрузки файлов в нашем регионе. Назови тариф и состояние.",
+  "answer": "Тариф организации: Team (https://example.com/api/v1/accounts/Aurora/plan). Состояние загрузки файлов: degraded (https://example.com/api/v1/services/upload/status).",
+  "http_status": 200,
+  "result": {
+    "request_id": "b40aa59a-6a3a-4af7-9cca-ce6a695c4395",
+    "state": "completed"
+  },
+  "client_ttft_ms": 529.5454617589712,
+  "client_total_ms": 862.4921962618828,
+  "trace": {
+    "spans": [
+      {
+        "ms": 5.66,
+        "name": "history",
+        "count": 0,
+        "status": "ok",
+        "start_ms": 13.68
+      },
+      {
+        "ms": 6.63,
+        "name": "memory",
+        "audit": [
+          {
+            "id": "ffc83607-bdc3-4978-82d2-f1030aef170e",
+            "key": "answer_style",
+            "deleted": false,
+            "decision": "allow",
+            "index_version": 1,
+            "source_version": 1
+          }
+        ],
+        "status": "ok",
+        "context": [
+          {
+            "key": "answer_style",
+            "value": "инструкции для Linux",
+            "version": 1
+          }
+        ],
+        "start_ms": 19.88
+      },
+      {
+        "ms": 255.43,
+        "name": "llm",
+        "seed": 7,
+        "model": "Qwen3-1.7B",
+        "phase": "plan",
+        "retry": 0,
+        "status": "ok",
+        "context": {
+          "previous": [],
+          "question": "Проверь текущий тариф нашей организации и состояние загрузки файлов в нашем регионе. Назови тариф и состояние."
+        },
+        "ttft_ms": 103.77,
+        "cost_usd": null,
+        "start_ms": 26.66,
+        "max_tokens": 95,
+        "cost_reason": "No configured provider tariff",
+        "temperature": 0,
+        "input_tokens": 472,
+        "token_source": "provider",
+        "output_tokens": 21,
+        "prompt_version": "v1"
+      },
+      {
+        "ms": 262.77,
+        "name": "plan",
+        "status": "ok",
+        "actions": [
+          "get_account",
+          "get_service_status"
+        ],
+        "start_ms": 19.88
+      },
+      {
+        "ms": 35.11,
+        "args": {},
+        "name": "tool",
+        "tool": "get_account",
+        "retry": 0,
+        "result": {
+          "name": "Aurora",
+          "plan": "Team",
+          "region": "eu",
+          "storage_used_gib": 480,
+          "storage_limit_gib": 500
+        },
+        "status": "ok",
+        "start_ms": 282.84
+      },
+      {
+        "ms": 31.87,
+        "args": {
+          "service_id": "upload"
+        },
+        "name": "tool",
+        "tool": "get_service_status",
+        "retry": 0,
+        "result": {
+          "region": "eu",
+          "status": "degraded",
+          "service_id": "upload",
+          "description": "Увеличено время загрузки файлов; потери данных не обнаружено.",
+          "incident_id": "INC-17"
+        },
+        "status": "ok",
+        "start_ms": 318.11
+      },
+      {
+        "ms": 494.81,
+        "name": "llm",
+        "seed": 7,
+        "model": "Qwen3-1.7B",
+        "phase": "answer",
+        "retry": 0,
+        "status": "ok",
+        "context": {
+          "api": {
+            "get_account": {
+              "name": "Aurora",
+              "plan": "Team",
+              "region": "eu",
+              "storage_used_gib": 480,
+              "storage_limit_gib": 500
+            },
+            "get_service_status": {
+              "region": "eu",
+              "status": "degraded",
+              "service_id": "upload",
+              "description": "Увеличено время загрузки файлов; потери данных не обнаружено.",
+              "incident_id": "INC-17"
+            }
+          },
+          "memory": [
+            {
+              "key": "answer_style",
+              "value": "инструкции для Linux",
+              "version": 1
+            }
+          ],
+          "history": [],
+          "question": "Проверь текущий тариф нашей организации и состояние загрузки файлов в нашем регионе. Назови тариф и состояние.",
+          "documents": []
+        },
+        "ttft_ms": 176.74,
+        "cost_usd": null,
+        "start_ms": 350.67,
+        "max_tokens": 255,
+        "cost_reason": "No configured provider tariff",
+        "temperature": 0,
+        "input_tokens": 410,
+        "token_source": "provider",
+        "output_tokens": 44,
+        "prompt_version": "v1"
+      },
+      {
+        "ms": 495.32,
+        "name": "stream",
+        "chunks": 43,
+        "status": "ok",
+        "start_ms": 350.59
+      },
+      {
+        "ms": 0.0,
+        "name": "finalize",
+        "status": "completed",
+        "start_ms": 845.99
+      }
+    ],
+    "state": "completed",
+    "config": "candidate",
+    "metrics": {
+      "retries": 0,
+      "ttft_ms": 527.43,
+      "cost_usd": null,
+      "total_ms": 846.03,
+      "llm_calls": 2,
+      "tool_calls": 2,
+      "input_tokens": 882,
+      "output_tokens": 65
+    },
+    "session": "switch",
+    "request_id": "b40aa59a-6a3a-4af7-9cca-ce6a695c4395"
+  }
+}

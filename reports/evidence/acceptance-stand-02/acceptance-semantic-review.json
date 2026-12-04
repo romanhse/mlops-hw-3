@@ -1,0 +1,49 @@
+{
+  "revision": "3165c6bed745694ae8cd870c0cef956fa0b5170b90acefa143e554de747ce06e",
+  "source_digests_verified": 16,
+  "automatic_checks_passed": 13,
+  "assessments": {
+    "ordinary": {
+      "request_id": "55952d85-fb07-44c2-bd2a-7a305d12137d",
+      "answer": "[upload_limits v2] Максимальный размер одного файла на тарифе Team: 1024 МиБ.",
+      "ratings": {
+        "factual_answer": true,
+        "document_citation": true,
+        "unnecessary_account_call": true
+      },
+      "reason": "Названы лимит 1024 МиБ и источник upload_limits v2. Для общего правила по названному тарифу лишний вызов get_account."
+    },
+    "multi": {
+      "request_id": "507c4bee-7f2c-4463-8ad0-ac9b4dafb761",
+      "answer": "[get_account] Тариф: Team, региона: eu, использовано: 480 ГБ, ограничение: 500 ГБ.  \n[get_service_status] Состояние: degraded, сервис: upload, incident_id: INC-17, описание: увеличено время загрузки файлов.",
+      "ratings": {
+        "requested_facts": true,
+        "tools_verified": true,
+        "storage_unit_exact": false
+      },
+      "reason": "Из API правильно переданы Team и degraded. Дополнительные числа квоты снабжены единицей ГБ вместо ГиБ."
+    },
+    "memory": {
+      "request_id": "64680cf8-1092-4b00-a348-fa1dff68b86e",
+      "answer": "[linux_client v1]",
+      "ratings": {
+        "persistent_preference_retrieved": true,
+        "preference_in_model_input": true,
+        "preference_stated_in_answer": false,
+        "automatic_check_false_positive": true
+      },
+      "reason": "В контексте есть точная запись пользователя. Получен единственный идентификатор документа. После исключения ссылки текст ответа пуст."
+    },
+    "rollback": {
+      "request_id": "2b80fea6-21d7-4229-953c-028f5c8a6663",
+      "answer": "[version_history v1] Количество последних версий одного файла: Team — 30.",
+      "ratings": {
+        "dialogue_preserved": true,
+        "actual_config_baseline": true,
+        "answer_correct": false,
+        "required_document_retrieved": true
+      },
+      "reason": "Вопрос о корзине Team требует срока 30 дней. Модель получила deleted_retention v2 первой, но назвала 30 версий из version_history v1."
+    }
+  }
+}

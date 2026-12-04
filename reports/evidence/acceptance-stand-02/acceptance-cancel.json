@@ -1,0 +1,88 @@
+{
+  "trace": {
+    "spans": [
+      {
+        "ms": 7.15,
+        "name": "history",
+        "count": 0,
+        "status": "ok",
+        "start_ms": 9.09
+      },
+      {
+        "ms": 6.64,
+        "name": "memory",
+        "audit": [
+          {
+            "id": "fd52d220-8d49-4e61-a3c3-e7af067c775b",
+            "key": "answer_style",
+            "deleted": false,
+            "decision": "allow",
+            "index_version": 1,
+            "source_version": 1
+          }
+        ],
+        "status": "ok",
+        "context": [
+          {
+            "key": "answer_style",
+            "value": "инструкции для Linux",
+            "version": 1
+          }
+        ],
+        "start_ms": 16.3
+      },
+      {
+        "ms": 28.03,
+        "name": "llm",
+        "seed": 7,
+        "model": "Qwen3-1.7B",
+        "phase": "plan",
+        "retry": 0,
+        "status": "cancelled",
+        "context": {
+          "previous": [],
+          "question": "Расскажи подробно, как работает история версий файлов на тарифе Business."
+        },
+        "ttft_ms": null,
+        "cost_usd": null,
+        "start_ms": 23.17,
+        "max_tokens": 95,
+        "cost_reason": "No configured provider tariff",
+        "temperature": 0,
+        "input_tokens": 576,
+        "token_source": "local_estimate",
+        "output_tokens": 0,
+        "prompt_version": "v1"
+      },
+      {
+        "ms": 0.0,
+        "name": "finalize",
+        "status": "cancelled",
+        "start_ms": 51.42
+      }
+    ],
+    "state": "cancelled",
+    "config": "baseline",
+    "metrics": {
+      "retries": 0,
+      "ttft_ms": null,
+      "cost_usd": null,
+      "total_ms": 51.47,
+      "llm_calls": 1,
+      "tool_calls": 0,
+      "input_tokens": 576,
+      "output_tokens": 0
+    },
+    "session": "disconnect",
+    "request_id": "63b1075f-dab1-498d-84b7-95acd17a3d3b"
+  },
+  "first_event": [
+    "start",
+    {
+      "request_id": "63b1075f-dab1-498d-84b7-95acd17a3d3b"
+    }
+  ],
+  "history_before": [],
+  "history_after": [],
+  "passed": true
+}

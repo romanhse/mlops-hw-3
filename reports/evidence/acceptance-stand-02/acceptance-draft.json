@@ -1,0 +1,105 @@
+{
+  "question": "Подготовь обращение в поддержку по сервису upload: загрузка файла завершается ошибкой.",
+  "answer": "Предложение 0ca4a029-ce65-49a5-968b-7e3c5d2c7eea\nСервис: upload. Приоритет: P2.\nТема: Подготовь обращение в поддержку по сервису upload: загрузка файла завершается ошибкой.\nОписание: Подготовь обращение в поддержку по сервису upload: загрузка файла завершается ошибкой.\nДля отправки подтвердите это предложение отдельной командой.",
+  "http_status": 200,
+  "result": {
+    "request_id": "b0b83c09-3f97-4940-9955-dd5d65ffb637",
+    "state": "completed",
+    "proposal_id": "0ca4a029-ce65-49a5-968b-7e3c5d2c7eea"
+  },
+  "client_ttft_ms": 569.198727607727,
+  "client_total_ms": 579.2946889996529,
+  "trace": {
+    "spans": [
+      {
+        "ms": 6.58,
+        "name": "history",
+        "count": 0,
+        "status": "ok",
+        "start_ms": 8.46
+      },
+      {
+        "ms": 6.5,
+        "name": "memory",
+        "audit": [
+          {
+            "id": "fd52d220-8d49-4e61-a3c3-e7af067c775b",
+            "key": "answer_style",
+            "deleted": false,
+            "decision": "allow",
+            "index_version": 1,
+            "source_version": 1
+          }
+        ],
+        "status": "ok",
+        "context": [
+          {
+            "key": "answer_style",
+            "value": "инструкции для Linux",
+            "version": 1
+          }
+        ],
+        "start_ms": 15.06
+      },
+      {
+        "ms": 544.21,
+        "name": "llm",
+        "seed": 7,
+        "model": "Qwen3-1.7B",
+        "phase": "plan",
+        "retry": 0,
+        "status": "ok",
+        "context": {
+          "previous": [],
+          "question": "Подготовь обращение в поддержку по сервису upload: загрузка файла завершается ошибкой."
+        },
+        "ttft_ms": 138.78,
+        "cost_usd": null,
+        "start_ms": 21.67,
+        "max_tokens": 95,
+        "cost_reason": "No configured provider tariff",
+        "temperature": 0,
+        "input_tokens": 463,
+        "token_source": "provider",
+        "output_tokens": 16,
+        "prompt_version": "v1"
+      },
+      {
+        "ms": 551.09,
+        "name": "plan",
+        "status": "ok",
+        "actions": [
+          "draft"
+        ],
+        "start_ms": 15.06
+      },
+      {
+        "ms": 0.19,
+        "name": "stream",
+        "chunks": 1,
+        "status": "ok",
+        "start_ms": 566.97
+      },
+      {
+        "ms": 0.0,
+        "name": "finalize",
+        "status": "completed",
+        "start_ms": 567.24
+      }
+    ],
+    "state": "completed",
+    "config": "candidate",
+    "metrics": {
+      "retries": 0,
+      "ttft_ms": 566.98,
+      "cost_usd": null,
+      "total_ms": 567.28,
+      "llm_calls": 1,
+      "tool_calls": 0,
+      "input_tokens": 463,
+      "output_tokens": 16
+    },
+    "session": "ticket",
+    "request_id": "b0b83c09-3f97-4940-9955-dd5d65ffb637"
+  }
+}

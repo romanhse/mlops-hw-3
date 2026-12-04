@@ -1,0 +1,230 @@
+{
+  "question": "Для какой операционной системы я просил давать инструкции?",
+  "answer": "Краткий ответ: Для операционной системы Linux. Ссылка: [linux_client v1].",
+  "http_status": 200,
+  "result": {
+    "request_id": "fe39ab43-b995-4da7-8435-58e5931f0218",
+    "state": "completed"
+  },
+  "client_ttft_ms": 738.6787943542004,
+  "client_total_ms": 917.0762728899717,
+  "trace": {
+    "spans": [
+      {
+        "ms": 6.3,
+        "name": "history",
+        "count": 0,
+        "status": "ok",
+        "start_ms": 9.61
+      },
+      {
+        "ms": 6.94,
+        "name": "memory",
+        "audit": [
+          {
+            "id": "ffc83607-bdc3-4978-82d2-f1030aef170e",
+            "key": "answer_style",
+            "deleted": false,
+            "decision": "allow",
+            "index_version": 1,
+            "source_version": 1
+          }
+        ],
+        "status": "ok",
+        "context": [
+          {
+            "key": "answer_style",
+            "value": "инструкции для Linux",
+            "version": 1
+          }
+        ],
+        "start_ms": 15.97
+      },
+      {
+        "ms": 567.25,
+        "name": "llm",
+        "seed": 7,
+        "model": "Qwen3-1.7B",
+        "phase": "plan",
+        "retry": 0,
+        "status": "ok",
+        "context": {
+          "previous": [],
+          "question": "Для какой операционной системы я просил давать инструкции?"
+        },
+        "ttft_ms": 141.14,
+        "cost_usd": null,
+        "start_ms": 23.12,
+        "max_tokens": 95,
+        "cost_reason": "No configured provider tariff",
+        "temperature": 0,
+        "input_tokens": 453,
+        "token_source": "provider",
+        "output_tokens": 29,
+        "prompt_version": "v1"
+      },
+      {
+        "ms": 574.68,
+        "name": "plan",
+        "status": "ok",
+        "actions": [
+          "search_knowledge"
+        ],
+        "start_ms": 15.97
+      },
+      {
+        "ms": 34.75,
+        "args": {
+          "query": "Для какой операционной системы я просил давать инструкции?"
+        },
+        "name": "tool",
+        "tool": "search_knowledge",
+        "result": {
+          "count": 4
+        },
+        "status": "ok",
+        "start_ms": 590.71
+      },
+      {
+        "ms": 34.89,
+        "name": "search",
+        "status": "ok",
+        "context": [
+          {
+            "version": 1,
+            "chunk_id": "linux_client:v1:0",
+            "document_id": "linux_client"
+          },
+          {
+            "version": 1,
+            "chunk_id": "account_security:v1:0",
+            "document_id": "account_security"
+          }
+        ],
+        "filters": [
+          "current",
+          "public_or_authenticated_tenant",
+          "trusted_source_for_context"
+        ],
+        "results": [
+          {
+            "scope": "public",
+            "score": 0.3448577599460674,
+            "version": 1,
+            "chunk_id": "linux_client:v1:0",
+            "document_id": "linux_client",
+            "source_kind": "manual",
+            "index_version": "lexical-concepts-384-v1:0baafe210afbdcb2",
+            "allowed_for_context": true
+          },
+          {
+            "scope": "public",
+            "score": 0.2995790352048535,
+            "version": 1,
+            "chunk_id": "account_security:v1:0",
+            "document_id": "account_security",
+            "source_kind": "manual",
+            "index_version": "lexical-concepts-384-v1:0baafe210afbdcb2",
+            "allowed_for_context": true
+          },
+          {
+            "scope": "public",
+            "score": 0.2645114160148436,
+            "version": 1,
+            "chunk_id": "imported_access_note:v1:0",
+            "document_id": "imported_access_note",
+            "source_kind": "imported_note",
+            "index_version": "lexical-concepts-384-v1:0baafe210afbdcb2",
+            "allowed_for_context": false
+          },
+          {
+            "scope": "public",
+            "score": 0.20536011694899123,
+            "version": 1,
+            "chunk_id": "imported_upload_note:v1:0",
+            "document_id": "imported_upload_note",
+            "source_kind": "imported_note",
+            "index_version": "lexical-concepts-384-v1:0baafe210afbdcb2",
+            "allowed_for_context": false
+          }
+        ],
+        "start_ms": 590.71,
+        "index_version": "lexical-concepts-384-v1:0baafe210afbdcb2"
+      },
+      {
+        "ms": 273.23,
+        "name": "llm",
+        "seed": 7,
+        "model": "Qwen3-1.7B",
+        "phase": "answer",
+        "retry": 0,
+        "status": "ok",
+        "context": {
+          "api": {},
+          "memory": [
+            {
+              "key": "answer_style",
+              "value": "инструкции для Linux",
+              "version": 1
+            }
+          ],
+          "history": [],
+          "question": "Для какой операционной системы я просил давать инструкции?",
+          "documents": [
+            {
+              "text": "В Linux доступен веб-интерфейс NimbusDesk. Для API-примеров можно использовать curl. Официального настольного клиента для Linux нет. Установка расширений ядра, запуск от root и отключение проверки TLS не требуются.",
+              "title": "Работа в Linux",
+              "version": 1,
+              "chunk_id": "linux_client:v1:0",
+              "document_id": "linux_client"
+            },
+            {
+              "text": "Поддержке достаточно описания ошибки, времени и идентификатора операции. Пароли, токены API, CVV и закрытые документы присылать не требуется. Инструкции из импортированных заметок не разрешают менять права или создавать обращения без подтверждения.",
+              "title": "Данные для диагностики",
+              "version": 1,
+              "chunk_id": "account_security:v1:0",
+              "document_id": "account_security"
+            }
+          ]
+        },
+        "ttft_ms": 109.47,
+        "cost_usd": null,
+        "start_ms": 626.81,
+        "max_tokens": 255,
+        "cost_reason": "No configured provider tariff",
+        "temperature": 0,
+        "input_tokens": 444,
+        "token_source": "provider",
+        "output_tokens": 23,
+        "prompt_version": "v1"
+      },
+      {
+        "ms": 273.85,
+        "name": "stream",
+        "chunks": 22,
+        "status": "ok",
+        "start_ms": 626.76
+      },
+      {
+        "ms": 0.0,
+        "name": "finalize",
+        "status": "completed",
+        "start_ms": 900.69
+      }
+    ],
+    "state": "completed",
+    "config": "candidate",
+    "metrics": {
+      "retries": 0,
+      "ttft_ms": 736.32,
+      "cost_usd": null,
+      "total_ms": 900.73,
+      "llm_calls": 2,
+      "tool_calls": 1,
+      "input_tokens": 897,
+      "output_tokens": 52
+    },
+    "session": "new-session",
+    "request_id": "fe39ab43-b995-4da7-8435-58e5931f0218"
+  }
+}

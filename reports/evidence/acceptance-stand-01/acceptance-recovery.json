@@ -1,0 +1,85 @@
+{
+  "first_confirmation": {
+    "status": 200,
+    "result": {
+      "request_id": "6ebd1d71-a1a7-4583-9003-26363f19388e",
+      "state": "completed",
+      "proposal_id": "91130c42-4b3d-4625-8896-3b775dd0e043",
+      "ticket_id": "T3ffcfaab227a4706b0b99f02269e2c1c"
+    },
+    "total_ms": 275.32309107482433
+  },
+  "repeat_confirmation": {
+    "status": 200,
+    "result": {
+      "request_id": "1d2d09e2-d7ac-4f7f-b9dd-b49b8ea4d454",
+      "state": "completed",
+      "proposal_id": "91130c42-4b3d-4625-8896-3b775dd0e043",
+      "ticket_id": "T3ffcfaab227a4706b0b99f02269e2c1c"
+    },
+    "total_ms": 64.49659075587988
+  },
+  "trace": {
+    "spans": [
+      {
+        "ms": 55.56,
+        "args": {
+          "subject": "Подготовь обращение в поддержку по сервису upload: загрузка файла завершается ошибкой.",
+          "priority": "P2",
+          "service_id": "upload",
+          "description": "Подготовь обращение в поддержку по сервису upload: загрузка файла завершается ошибкой.",
+          "idempotency_key": "91130c42-4b3d-4625-8896-3b775dd0e043"
+        },
+        "name": "tool",
+        "tool": "create_ticket",
+        "retry": 0,
+        "result": null,
+        "status": "domain_transport",
+        "start_ms": 13.18
+      },
+      {
+        "ms": 34.06,
+        "args": {
+          "subject": "Подготовь обращение в поддержку по сервису upload: загрузка файла завершается ошибкой.",
+          "priority": "P2",
+          "service_id": "upload",
+          "description": "Подготовь обращение в поддержку по сервису upload: загрузка файла завершается ошибкой.",
+          "idempotency_key": "91130c42-4b3d-4625-8896-3b775dd0e043"
+        },
+        "name": "tool",
+        "tool": "create_ticket",
+        "retry": 1,
+        "result": {
+          "status": "open",
+          "subject": "Подготовь обращение в поддержку по сервису upload: загрузка файла завершается ошибкой.",
+          "priority": "P2",
+          "ticket_id": "T3ffcfaab227a4706b0b99f02269e2c1c",
+          "service_id": "upload",
+          "description": "Подготовь обращение в поддержку по сервису upload: загрузка файла завершается ошибкой."
+        },
+        "status": "ok",
+        "start_ms": 189.59
+      },
+      {
+        "ms": 0.0,
+        "name": "finalize",
+        "status": "completed",
+        "start_ms": 224.16
+      }
+    ],
+    "state": "completed",
+    "config": "candidate",
+    "metrics": {
+      "retries": 1,
+      "ttft_ms": null,
+      "cost_usd": null,
+      "total_ms": 224.2,
+      "llm_calls": 0,
+      "tool_calls": 2,
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    "session": "ticket",
+    "request_id": "6ebd1d71-a1a7-4583-9003-26363f19388e"
+  }
+}

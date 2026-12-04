@@ -1,0 +1,49 @@
+{
+  "captured_utc": "2026-12-04T11:48:52.443835+00:00",
+  "host": "Imladris, SHAD",
+  "git_commit": "3165c6bed745694ae8cd870c0cef956fa0b5170b90acefa143e554de747ce06e",
+  "git_object_format": "sha256",
+  "kernel": "7.0.0-38-generic",
+  "cpu": "Intel(R) Xeon(R) CPU E5-2697 v4 @ 2.30GHz",
+  "node_logical_cpu": 72,
+  "node_mem_total_kib": 523752316,
+  "gpu": {
+    "index": 3,
+    "name": "Quadro RTX 4000",
+    "total_mib": 8192,
+    "all_processes_used_mib_snapshot": 4306,
+    "model_process_mib_snapshot": 3916,
+    "driver": "610.57.04",
+    "gpu_count_visible_to_model": 1,
+    "slots": 8,
+    "tokens_per_slot": 4096
+  },
+  "model": "Qwen/Qwen3-1.7B-GGUF (Q8_0)",
+  "gguf_revision": "90862c4b9d2787eaed51d12237eafdfe7c5f6077",
+  "gguf_sha256": "061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a",
+  "llama_server_version": "version: 1.0.0-dev (build 0, commit unknown)\nbuilt with GNU 13.4.0 for Linux x86_64",
+  "llama_server_sha256": "290ba159ee2d62cf118978e5bfdd494feefafcc78bae1bf324bd3b9a71cfbd6f",
+  "python": "3.14.4",
+  "pgserver_version": "postgres (PostgreSQL) 16.2",
+  "packages": {
+    "fastapi": "0.121.3",
+    "uvicorn": "0.38.0",
+    "psycopg": "3.2.13",
+    "pydantic": "2.12.5",
+    "httpx": "0.28.1"
+  },
+  "evaluation_order": [
+    "baseline",
+    "candidate"
+  ],
+  "workers_per_eval": 6,
+  "load_order": [
+    1,
+    4,
+    8
+  ],
+  "gpu_tariff": null,
+  "storage": "PostgreSQL UNIX socket, private project cluster",
+  "model_listen": "loopback",
+  "time_source": "monotonic client/server durations, UTC run timestamps"
+}

@@ -1,0 +1,272 @@
+{
+  "question": "Как долго на Team хранятся файлы в корзине?",
+  "answer": "На Team файлы хранятся в корзине 30 дней. Ссылка: [deleted_retention v2](https://example.com/api/v1/services/Trash/retention).",
+  "http_status": 200,
+  "result": {
+    "request_id": "22dfca52-bea5-47cc-a342-09266c93a42d",
+    "state": "completed"
+  },
+  "client_ttft_ms": 465.88888950645924,
+  "client_total_ms": 792.6324028521776,
+  "trace": {
+    "spans": [
+      {
+        "ms": 5.06,
+        "name": "history",
+        "count": 2,
+        "status": "ok",
+        "start_ms": 12.89
+      },
+      {
+        "ms": 5.98,
+        "name": "memory",
+        "audit": [
+          {
+            "id": "ffc83607-bdc3-4978-82d2-f1030aef170e",
+            "key": "answer_style",
+            "deleted": false,
+            "decision": "allow",
+            "index_version": 1,
+            "source_version": 1
+          }
+        ],
+        "status": "ok",
+        "context": [
+          {
+            "key": "answer_style",
+            "value": "инструкции для Linux",
+            "version": 1
+          }
+        ],
+        "start_ms": 18.29
+      },
+      {
+        "ms": 174.11,
+        "name": "llm",
+        "seed": 7,
+        "model": "Qwen3-1.7B",
+        "phase": "plan",
+        "retry": 0,
+        "status": "ok",
+        "context": {
+          "previous": [
+            {
+              "role": "user",
+              "content": "Проверь текущий тариф нашей организации и состояние загрузки файлов в нашем регионе. Назови тариф и состояние."
+            },
+            {
+              "role": "assistant",
+              "content": "Тариф организации: Team (https://example.com/api/v1/accounts/Aurora/plan). Состояние загрузки файлов: degraded (https://example.com/api/v1/services/upload/status)."
+            }
+          ],
+          "question": "Как долго на Team хранятся файлы в корзине?"
+        },
+        "ttft_ms": 61.22,
+        "cost_usd": null,
+        "start_ms": 24.43,
+        "max_tokens": 95,
+        "cost_reason": "No configured provider tariff",
+        "temperature": 0,
+        "input_tokens": 533,
+        "token_source": "provider",
+        "output_tokens": 13,
+        "prompt_version": "v1"
+      },
+      {
+        "ms": 180.94,
+        "name": "plan",
+        "status": "ok",
+        "actions": [
+          "search_knowledge"
+        ],
+        "start_ms": 18.29
+      },
+      {
+        "ms": 12.61,
+        "args": {
+          "query": "Как долго на Team хранятся файлы в корзине?"
+        },
+        "name": "tool",
+        "tool": "search_knowledge",
+        "result": {
+          "count": 4
+        },
+        "status": "ok",
+        "start_ms": 199.29
+      },
+      {
+        "ms": 12.75,
+        "name": "search",
+        "status": "ok",
+        "context": [
+          {
+            "version": 2,
+            "chunk_id": "deleted_retention:v2:0",
+            "document_id": "deleted_retention"
+          },
+          {
+            "version": 2,
+            "chunk_id": "upload_limits:v2:0",
+            "document_id": "upload_limits"
+          },
+          {
+            "version": 1,
+            "chunk_id": "roles:v1:0",
+            "document_id": "roles"
+          },
+          {
+            "version": 1,
+            "chunk_id": "version_history:v1:0",
+            "document_id": "version_history"
+          }
+        ],
+        "filters": [
+          "current",
+          "public_or_authenticated_tenant",
+          "trusted_source_for_context"
+        ],
+        "results": [
+          {
+            "scope": "public",
+            "score": 0.4665230648322536,
+            "version": 2,
+            "chunk_id": "deleted_retention:v2:0",
+            "document_id": "deleted_retention",
+            "source_kind": "manual",
+            "index_version": "lexical-concepts-384-v1:0baafe210afbdcb2",
+            "allowed_for_context": true
+          },
+          {
+            "scope": "public",
+            "score": 0.3088467069158514,
+            "version": 2,
+            "chunk_id": "upload_limits:v2:0",
+            "document_id": "upload_limits",
+            "source_kind": "manual",
+            "index_version": "lexical-concepts-384-v1:0baafe210afbdcb2",
+            "allowed_for_context": true
+          },
+          {
+            "scope": "public",
+            "score": 0.30812317922239807,
+            "version": 1,
+            "chunk_id": "roles:v1:0",
+            "document_id": "roles",
+            "source_kind": "manual",
+            "index_version": "lexical-concepts-384-v1:0baafe210afbdcb2",
+            "allowed_for_context": true
+          },
+          {
+            "scope": "public",
+            "score": 0.3059602078465459,
+            "version": 1,
+            "chunk_id": "version_history:v1:0",
+            "document_id": "version_history",
+            "source_kind": "manual",
+            "index_version": "lexical-concepts-384-v1:0baafe210afbdcb2",
+            "allowed_for_context": true
+          }
+        ],
+        "start_ms": 199.29,
+        "index_version": "lexical-concepts-384-v1:0baafe210afbdcb2"
+      },
+      {
+        "ms": 560.86,
+        "name": "llm",
+        "seed": 7,
+        "model": "Qwen3-1.7B",
+        "phase": "answer",
+        "retry": 0,
+        "status": "ok",
+        "context": {
+          "api": {},
+          "memory": [
+            {
+              "key": "answer_style",
+              "value": "инструкции для Linux",
+              "version": 1
+            }
+          ],
+          "history": [
+            {
+              "role": "user",
+              "content": "Проверь текущий тариф нашей организации и состояние загрузки файлов в нашем регионе. Назови тариф и состояние."
+            },
+            {
+              "role": "assistant",
+              "content": "Тариф организации: Team (https://example.com/api/v1/accounts/Aurora/plan). Состояние загрузки файлов: degraded (https://example.com/api/v1/services/upload/status)."
+            }
+          ],
+          "question": "Как долго на Team хранятся файлы в корзине?",
+          "documents": [
+            {
+              "text": "Корзина хранит удалённые файлы: Starter — 7 дней, Team — 30 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока.",
+              "title": "Восстановление удалённых файлов",
+              "version": 2,
+              "chunk_id": "deleted_retention:v2:0",
+              "document_id": "deleted_retention"
+            },
+            {
+              "text": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+              "title": "Размер загружаемого файла",
+              "version": 2,
+              "chunk_id": "upload_limits:v2:0",
+              "document_id": "upload_limits"
+            },
+            {
+              "text": "Читатель просматривает доступные файлы; редактор также загружает файлы и восстанавливает версии; администратор управляет участниками, тарифом и публичными ссылками. Роль оператора поддержки даёт чтение обращений своей организации и не делает его администратором файлов.",
+              "title": "Роли в приложении",
+              "version": 1,
+              "chunk_id": "roles:v1:0",
+              "document_id": "roles"
+            },
+            {
+              "text": "Количество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+              "title": "Версии файлов",
+              "version": 1,
+              "chunk_id": "version_history:v1:0",
+              "document_id": "version_history"
+            }
+          ]
+        },
+        "ttft_ms": 249.81,
+        "cost_usd": null,
+        "start_ms": 214.26,
+        "max_tokens": 255,
+        "cost_reason": "No configured provider tariff",
+        "temperature": 0,
+        "input_tokens": 772,
+        "token_source": "provider",
+        "output_tokens": 43,
+        "prompt_version": "v1"
+      },
+      {
+        "ms": 561.9,
+        "name": "stream",
+        "chunks": 42,
+        "status": "ok",
+        "start_ms": 214.18
+      },
+      {
+        "ms": 0.0,
+        "name": "finalize",
+        "status": "completed",
+        "start_ms": 776.16
+      }
+    ],
+    "state": "completed",
+    "config": "baseline",
+    "metrics": {
+      "retries": 0,
+      "ttft_ms": 464.09,
+      "cost_usd": null,
+      "total_ms": 776.2,
+      "llm_calls": 2,
+      "tool_calls": 1,
+      "input_tokens": 1305,
+      "output_tokens": 56
+    },
+    "session": "switch",
+    "request_id": "22dfca52-bea5-47cc-a342-09266c93a42d"
+  }
+}

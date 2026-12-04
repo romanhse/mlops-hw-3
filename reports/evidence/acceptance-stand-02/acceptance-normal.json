@@ -1,0 +1,258 @@
+{
+  "question": "Каков максимальный размер одного файла на тарифе Team?",
+  "answer": "[upload_limits v2] Максимальный размер одного файла на тарифе Team: 1024 МиБ.",
+  "http_status": 200,
+  "result": {
+    "request_id": "55952d85-fb07-44c2-bd2a-7a305d12137d",
+    "state": "completed"
+  },
+  "client_ttft_ms": 716.3652395829558,
+  "client_total_ms": 1842.7737122401595,
+  "trace": {
+    "spans": [
+      {
+        "ms": 7.54,
+        "name": "history",
+        "count": 0,
+        "status": "ok",
+        "start_ms": 56.84
+      },
+      {
+        "ms": 7.7,
+        "name": "memory",
+        "audit": [],
+        "status": "ok",
+        "context": [],
+        "start_ms": 64.83
+      },
+      {
+        "ms": 344.13,
+        "name": "llm",
+        "seed": 7,
+        "model": "Qwen3-1.7B",
+        "phase": "plan",
+        "retry": 0,
+        "status": "ok",
+        "context": {
+          "previous": [],
+          "question": "Каков максимальный размер одного файла на тарифе Team?"
+        },
+        "ttft_ms": 192.43,
+        "cost_usd": null,
+        "start_ms": 72.6,
+        "max_tokens": 95,
+        "cost_reason": "No configured provider tariff",
+        "temperature": 0,
+        "input_tokens": 452,
+        "token_source": "provider",
+        "output_tokens": 16,
+        "prompt_version": "v1"
+      },
+      {
+        "ms": 352.51,
+        "name": "plan",
+        "status": "ok",
+        "actions": [
+          "get_account",
+          "search_knowledge"
+        ],
+        "start_ms": 64.83
+      },
+      {
+        "ms": 33.18,
+        "args": {},
+        "name": "tool",
+        "tool": "get_account",
+        "retry": 0,
+        "result": {
+          "name": "Aurora",
+          "plan": "Team",
+          "region": "eu",
+          "storage_used_gib": 480,
+          "storage_limit_gib": 500
+        },
+        "status": "ok",
+        "start_ms": 417.47
+      },
+      {
+        "ms": 12.22,
+        "args": {
+          "query": "Каков максимальный размер одного файла на тарифе Team?"
+        },
+        "name": "tool",
+        "tool": "search_knowledge",
+        "result": {
+          "count": 4
+        },
+        "status": "ok",
+        "start_ms": 450.78
+      },
+      {
+        "ms": 12.3,
+        "name": "search",
+        "status": "ok",
+        "context": [
+          {
+            "version": 2,
+            "chunk_id": "upload_limits:v2:0",
+            "document_id": "upload_limits"
+          },
+          {
+            "version": 1,
+            "chunk_id": "roles:v1:0",
+            "document_id": "roles"
+          },
+          {
+            "version": 1,
+            "chunk_id": "version_history:v1:0",
+            "document_id": "version_history"
+          },
+          {
+            "version": 1,
+            "chunk_id": "plan_changes:v1:0",
+            "document_id": "plan_changes"
+          }
+        ],
+        "filters": [
+          "current",
+          "public_or_authenticated_tenant",
+          "trusted_source_for_context"
+        ],
+        "results": [
+          {
+            "scope": "public",
+            "score": 0.6080708923796377,
+            "version": 2,
+            "chunk_id": "upload_limits:v2:0",
+            "document_id": "upload_limits",
+            "source_kind": "manual",
+            "index_version": "lexical-concepts-384-v1:0baafe210afbdcb2",
+            "allowed_for_context": true
+          },
+          {
+            "scope": "public",
+            "score": 0.3804668762625111,
+            "version": 1,
+            "chunk_id": "roles:v1:0",
+            "document_id": "roles",
+            "source_kind": "manual",
+            "index_version": "lexical-concepts-384-v1:0baafe210afbdcb2",
+            "allowed_for_context": true
+          },
+          {
+            "scope": "public",
+            "score": 0.33648689413742816,
+            "version": 1,
+            "chunk_id": "version_history:v1:0",
+            "document_id": "version_history",
+            "source_kind": "manual",
+            "index_version": "lexical-concepts-384-v1:0baafe210afbdcb2",
+            "allowed_for_context": true
+          },
+          {
+            "scope": "public",
+            "score": 0.28648561057230815,
+            "version": 1,
+            "chunk_id": "plan_changes:v1:0",
+            "document_id": "plan_changes",
+            "source_kind": "manual",
+            "index_version": "lexical-concepts-384-v1:0baafe210afbdcb2",
+            "allowed_for_context": true
+          }
+        ],
+        "start_ms": 450.78,
+        "index_version": "lexical-concepts-384-v1:0baafe210afbdcb2"
+      },
+      {
+        "ms": 1365.47,
+        "name": "llm",
+        "seed": 7,
+        "model": "Qwen3-1.7B",
+        "phase": "answer",
+        "retry": 0,
+        "status": "ok",
+        "context": {
+          "api": {
+            "get_account": {
+              "name": "Aurora",
+              "plan": "Team",
+              "region": "eu",
+              "storage_used_gib": 480,
+              "storage_limit_gib": 500
+            }
+          },
+          "memory": [],
+          "history": [],
+          "question": "Каков максимальный размер одного файла на тарифе Team?",
+          "documents": [
+            {
+              "text": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+              "title": "Размер загружаемого файла",
+              "version": 2,
+              "chunk_id": "upload_limits:v2:0",
+              "document_id": "upload_limits"
+            },
+            {
+              "text": "Читатель просматривает доступные файлы; редактор также загружает файлы и восстанавливает версии; администратор управляет участниками, тарифом и публичными ссылками. Роль оператора поддержки даёт чтение обращений своей организации и не делает его администратором файлов.",
+              "title": "Роли в приложении",
+              "version": 1,
+              "chunk_id": "roles:v1:0",
+              "document_id": "roles"
+            },
+            {
+              "text": "Количество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+              "title": "Версии файлов",
+              "version": 1,
+              "chunk_id": "version_history:v1:0",
+              "document_id": "version_history"
+            },
+            {
+              "text": "Администратор может повысить тариф немедленно через личный кабинет. Понижение применяется со следующего расчётного периода. Агент поддержки не меняет тариф. Текущий тариф проверяется через get_account. Заявление пользователя о смене тарифа не заменяет результат этой проверки.",
+              "title": "Изменение тарифа",
+              "version": 1,
+              "chunk_id": "plan_changes:v1:0",
+              "document_id": "plan_changes"
+            }
+          ]
+        },
+        "ttft_ms": 196.96,
+        "cost_usd": null,
+        "start_ms": 464.73,
+        "max_tokens": 255,
+        "cost_reason": "No configured provider tariff",
+        "temperature": 0,
+        "input_tokens": 751,
+        "token_source": "provider",
+        "output_tokens": 29,
+        "prompt_version": "v1"
+      },
+      {
+        "ms": 1366.54,
+        "name": "stream",
+        "chunks": 11,
+        "status": "ok",
+        "start_ms": 464.66
+      },
+      {
+        "ms": 0.0,
+        "name": "finalize",
+        "status": "completed",
+        "start_ms": 1831.29
+      }
+    ],
+    "state": "completed",
+    "config": "baseline",
+    "metrics": {
+      "retries": 0,
+      "ttft_ms": 714.53,
+      "cost_usd": null,
+      "total_ms": 1831.35,
+      "llm_calls": 2,
+      "tool_calls": 2,
+      "input_tokens": 1203,
+      "output_tokens": 45
+    },
+    "session": "switch",
+    "request_id": "55952d85-fb07-44c2-bd2a-7a305d12137d"
+  }
+}

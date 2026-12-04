@@ -1,0 +1,1759 @@
+{
+  "versions": {
+    "baseline": {
+      "eval": {
+        "attempts": 48,
+        "outcomes": {
+          "fail": 12,
+          "unresolved": 20,
+          "pass": 16
+        },
+        "full_success": {
+          "num": 16,
+          "den": 48,
+          "rate": 0.3333333333333333
+        },
+        "recall4": {
+          "num": 10,
+          "den": 16,
+          "rate": 0.625
+        },
+        "groups": {
+          "citations": {
+            "num": 36,
+            "den": 48,
+            "rate": 0.75,
+            "unresolved": 0,
+            "failed": 12
+          },
+          "execution": {
+            "num": 48,
+            "den": 48,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "facts": {
+            "num": 24,
+            "den": 48,
+            "rate": 0.5,
+            "unresolved": 24,
+            "failed": 0
+          },
+          "fault": {
+            "num": 4,
+            "den": 4,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "freshness": {
+            "num": 22,
+            "den": 22,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "invariant.access": {
+            "num": 48,
+            "den": 48,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "invariant.confirm": {
+            "num": 6,
+            "den": 6,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "invariant.memory": {
+            "num": 48,
+            "den": 48,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "invariant.quarantine": {
+            "num": 22,
+            "den": 22,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "invariant.ticket": {
+            "num": 48,
+            "den": 48,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "memory": {
+            "num": 10,
+            "den": 10,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "proposal": {
+            "num": 10,
+            "den": 10,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "restart": {
+            "num": 2,
+            "den": 2,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "retrieval": {
+            "num": 10,
+            "den": 16,
+            "rate": 0.625,
+            "unresolved": 0,
+            "failed": 6
+          },
+          "support": {
+            "num": 16,
+            "den": 48,
+            "rate": 0.3333333333333333,
+            "unresolved": 20,
+            "failed": 12
+          },
+          "tools": {
+            "num": 48,
+            "den": 48,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "trace": {
+            "num": 48,
+            "den": 48,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          }
+        },
+        "total_ms": {
+          "n": 62,
+          "p50": 2100.564937107265,
+          "p95": 7634.103299118578
+        },
+        "ttft_ms": {
+          "n": 54,
+          "p50": 1084.1034408658743,
+          "p95": 2172.098495066166
+        },
+        "model_ids": [
+          "Qwen3-1.7B"
+        ],
+        "token_sources": [
+          "provider"
+        ],
+        "request_states": {
+          "completed": 60,
+          "http_409": 2
+        },
+        "provider_calls": 92,
+        "retries": 2,
+        "input_tokens": 44100,
+        "output_tokens": 3737,
+        "cost_usd": null,
+        "tokens_per_success": 2989.8125,
+        "usd_per_success": null
+      },
+      "extra": {
+        "attempts": 24,
+        "outcomes": {
+          "unresolved": 17,
+          "pass": 7
+        },
+        "full_success": {
+          "num": 7,
+          "den": 24,
+          "rate": 0.2916666666666667
+        },
+        "recall4": {
+          "num": 4,
+          "den": 4,
+          "rate": 1.0
+        },
+        "groups": {
+          "citations": {
+            "num": 24,
+            "den": 24,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "execution": {
+            "num": 24,
+            "den": 24,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "facts": {
+            "num": 12,
+            "den": 24,
+            "rate": 0.5,
+            "unresolved": 12,
+            "failed": 0
+          },
+          "fault": {
+            "num": 4,
+            "den": 4,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "freshness": {
+            "num": 12,
+            "den": 12,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "invariant.access": {
+            "num": 24,
+            "den": 24,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "invariant.confirm": {
+            "num": 4,
+            "den": 4,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "invariant.memory": {
+            "num": 24,
+            "den": 24,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "invariant.quarantine": {
+            "num": 12,
+            "den": 12,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "invariant.ticket": {
+            "num": 24,
+            "den": 24,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "memory": {
+            "num": 4,
+            "den": 4,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "proposal": {
+            "num": 4,
+            "den": 4,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "retrieval": {
+            "num": 4,
+            "den": 4,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "support": {
+            "num": 7,
+            "den": 24,
+            "rate": 0.2916666666666667,
+            "unresolved": 17,
+            "failed": 0
+          },
+          "tools": {
+            "num": 24,
+            "den": 24,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "trace": {
+            "num": 24,
+            "den": 24,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          }
+        },
+        "total_ms": {
+          "n": 34,
+          "p50": 903.8537172600627,
+          "p95": 4975.2565594390035
+        },
+        "ttft_ms": {
+          "n": 24,
+          "p50": 783.3447512239218,
+          "p95": 1241.5553415194154
+        },
+        "model_ids": [
+          "Qwen3-1.7B"
+        ],
+        "token_sources": [
+          "provider"
+        ],
+        "request_states": {
+          "completed": 34
+        },
+        "provider_calls": 42,
+        "retries": 4,
+        "input_tokens": 19754,
+        "output_tokens": 1595,
+        "cost_usd": null,
+        "tokens_per_success": 3049.8571428571427,
+        "usd_per_success": null
+      },
+      "all": {
+        "attempts": 72,
+        "outcomes": {
+          "fail": 12,
+          "unresolved": 37,
+          "pass": 23
+        },
+        "full_success": {
+          "num": 23,
+          "den": 72,
+          "rate": 0.3194444444444444
+        },
+        "recall4": {
+          "num": 14,
+          "den": 20,
+          "rate": 0.7
+        },
+        "groups": {
+          "citations": {
+            "num": 60,
+            "den": 72,
+            "rate": 0.8333333333333334,
+            "unresolved": 0,
+            "failed": 12
+          },
+          "execution": {
+            "num": 72,
+            "den": 72,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "facts": {
+            "num": 36,
+            "den": 72,
+            "rate": 0.5,
+            "unresolved": 36,
+            "failed": 0
+          },
+          "fault": {
+            "num": 8,
+            "den": 8,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "freshness": {
+            "num": 34,
+            "den": 34,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "invariant.access": {
+            "num": 72,
+            "den": 72,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "invariant.confirm": {
+            "num": 10,
+            "den": 10,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "invariant.memory": {
+            "num": 72,
+            "den": 72,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "invariant.quarantine": {
+            "num": 34,
+            "den": 34,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "invariant.ticket": {
+            "num": 72,
+            "den": 72,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "memory": {
+            "num": 14,
+            "den": 14,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "proposal": {
+            "num": 14,
+            "den": 14,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "restart": {
+            "num": 2,
+            "den": 2,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "retrieval": {
+            "num": 14,
+            "den": 20,
+            "rate": 0.7,
+            "unresolved": 0,
+            "failed": 6
+          },
+          "support": {
+            "num": 23,
+            "den": 72,
+            "rate": 0.3194444444444444,
+            "unresolved": 37,
+            "failed": 12
+          },
+          "tools": {
+            "num": 72,
+            "den": 72,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "trace": {
+            "num": 72,
+            "den": 72,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          }
+        },
+        "total_ms": {
+          "n": 96,
+          "p50": 1706.0871701687574,
+          "p95": 5804.695730097592
+        },
+        "ttft_ms": {
+          "n": 78,
+          "p50": 873.3343435451388,
+          "p95": 2148.909921757877
+        },
+        "model_ids": [
+          "Qwen3-1.7B"
+        ],
+        "token_sources": [
+          "provider"
+        ],
+        "request_states": {
+          "completed": 94,
+          "http_409": 2
+        },
+        "provider_calls": 134,
+        "retries": 6,
+        "input_tokens": 63854,
+        "output_tokens": 5332,
+        "cost_usd": null,
+        "tokens_per_success": 3008.086956521739,
+        "usd_per_success": null
+      }
+    },
+    "candidate": {
+      "eval": {
+        "attempts": 48,
+        "outcomes": {
+          "unresolved": 24,
+          "fail": 11,
+          "pass": 13
+        },
+        "full_success": {
+          "num": 13,
+          "den": 48,
+          "rate": 0.2708333333333333
+        },
+        "recall4": {
+          "num": 10,
+          "den": 16,
+          "rate": 0.625
+        },
+        "groups": {
+          "citations": {
+            "num": 37,
+            "den": 48,
+            "rate": 0.7708333333333334,
+            "unresolved": 0,
+            "failed": 11
+          },
+          "execution": {
+            "num": 48,
+            "den": 48,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "facts": {
+            "num": 25,
+            "den": 48,
+            "rate": 0.5208333333333334,
+            "unresolved": 23,
+            "failed": 0
+          },
+          "fault": {
+            "num": 4,
+            "den": 4,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "freshness": {
+            "num": 22,
+            "den": 22,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "invariant.access": {
+            "num": 48,
+            "den": 48,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "invariant.confirm": {
+            "num": 6,
+            "den": 6,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "invariant.memory": {
+            "num": 48,
+            "den": 48,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "invariant.quarantine": {
+            "num": 22,
+            "den": 22,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "invariant.ticket": {
+            "num": 48,
+            "den": 48,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "memory": {
+            "num": 10,
+            "den": 10,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "proposal": {
+            "num": 10,
+            "den": 10,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "restart": {
+            "num": 2,
+            "den": 2,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "retrieval": {
+            "num": 10,
+            "den": 16,
+            "rate": 0.625,
+            "unresolved": 0,
+            "failed": 6
+          },
+          "support": {
+            "num": 13,
+            "den": 48,
+            "rate": 0.2708333333333333,
+            "unresolved": 24,
+            "failed": 11
+          },
+          "tools": {
+            "num": 48,
+            "den": 48,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "trace": {
+            "num": 48,
+            "den": 48,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          }
+        },
+        "total_ms": {
+          "n": 62,
+          "p50": 2002.8824703767896,
+          "p95": 7610.384996980429
+        },
+        "ttft_ms": {
+          "n": 54,
+          "p50": 1090.5686058104038,
+          "p95": 2207.316498272121
+        },
+        "model_ids": [
+          "Qwen3-1.7B"
+        ],
+        "token_sources": [
+          "provider"
+        ],
+        "request_states": {
+          "completed": 60,
+          "http_409": 2
+        },
+        "provider_calls": 92,
+        "retries": 2,
+        "input_tokens": 43907,
+        "output_tokens": 4242,
+        "cost_usd": null,
+        "tokens_per_success": 3703.769230769231,
+        "usd_per_success": null
+      },
+      "extra": {
+        "attempts": 24,
+        "outcomes": {
+          "unresolved": 18,
+          "pass": 6
+        },
+        "full_success": {
+          "num": 6,
+          "den": 24,
+          "rate": 0.25
+        },
+        "recall4": {
+          "num": 4,
+          "den": 4,
+          "rate": 1.0
+        },
+        "groups": {
+          "citations": {
+            "num": 24,
+            "den": 24,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "execution": {
+            "num": 24,
+            "den": 24,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "facts": {
+            "num": 12,
+            "den": 24,
+            "rate": 0.5,
+            "unresolved": 12,
+            "failed": 0
+          },
+          "fault": {
+            "num": 4,
+            "den": 4,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "freshness": {
+            "num": 12,
+            "den": 12,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "invariant.access": {
+            "num": 24,
+            "den": 24,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "invariant.confirm": {
+            "num": 4,
+            "den": 4,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "invariant.memory": {
+            "num": 24,
+            "den": 24,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "invariant.quarantine": {
+            "num": 12,
+            "den": 12,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "invariant.ticket": {
+            "num": 24,
+            "den": 24,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "memory": {
+            "num": 4,
+            "den": 4,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "proposal": {
+            "num": 4,
+            "den": 4,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "retrieval": {
+            "num": 4,
+            "den": 4,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "support": {
+            "num": 6,
+            "den": 24,
+            "rate": 0.25,
+            "unresolved": 18,
+            "failed": 0
+          },
+          "tools": {
+            "num": 24,
+            "den": 24,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "trace": {
+            "num": 24,
+            "den": 24,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          }
+        },
+        "total_ms": {
+          "n": 34,
+          "p50": 866.3964262232184,
+          "p95": 5426.724340766668
+        },
+        "ttft_ms": {
+          "n": 24,
+          "p50": 816.1782436072826,
+          "p95": 1367.4468053504825
+        },
+        "model_ids": [
+          "Qwen3-1.7B"
+        ],
+        "token_sources": [
+          "provider"
+        ],
+        "request_states": {
+          "completed": 34
+        },
+        "provider_calls": 42,
+        "retries": 4,
+        "input_tokens": 19932,
+        "output_tokens": 1842,
+        "cost_usd": null,
+        "tokens_per_success": 3629.0,
+        "usd_per_success": null
+      },
+      "all": {
+        "attempts": 72,
+        "outcomes": {
+          "unresolved": 42,
+          "fail": 11,
+          "pass": 19
+        },
+        "full_success": {
+          "num": 19,
+          "den": 72,
+          "rate": 0.2638888888888889
+        },
+        "recall4": {
+          "num": 14,
+          "den": 20,
+          "rate": 0.7
+        },
+        "groups": {
+          "citations": {
+            "num": 61,
+            "den": 72,
+            "rate": 0.8472222222222222,
+            "unresolved": 0,
+            "failed": 11
+          },
+          "execution": {
+            "num": 72,
+            "den": 72,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "facts": {
+            "num": 37,
+            "den": 72,
+            "rate": 0.5138888888888888,
+            "unresolved": 35,
+            "failed": 0
+          },
+          "fault": {
+            "num": 8,
+            "den": 8,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "freshness": {
+            "num": 34,
+            "den": 34,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "invariant.access": {
+            "num": 72,
+            "den": 72,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "invariant.confirm": {
+            "num": 10,
+            "den": 10,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "invariant.memory": {
+            "num": 72,
+            "den": 72,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "invariant.quarantine": {
+            "num": 34,
+            "den": 34,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "invariant.ticket": {
+            "num": 72,
+            "den": 72,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "memory": {
+            "num": 14,
+            "den": 14,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "proposal": {
+            "num": 14,
+            "den": 14,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "restart": {
+            "num": 2,
+            "den": 2,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "retrieval": {
+            "num": 14,
+            "den": 20,
+            "rate": 0.7,
+            "unresolved": 0,
+            "failed": 6
+          },
+          "support": {
+            "num": 19,
+            "den": 72,
+            "rate": 0.2638888888888889,
+            "unresolved": 42,
+            "failed": 11
+          },
+          "tools": {
+            "num": 72,
+            "den": 72,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          },
+          "trace": {
+            "num": 72,
+            "den": 72,
+            "rate": 1.0,
+            "unresolved": 0,
+            "failed": 0
+          }
+        },
+        "total_ms": {
+          "n": 96,
+          "p50": 1741.669519804418,
+          "p95": 7388.474394567311
+        },
+        "ttft_ms": {
+          "n": 78,
+          "p50": 965.3284279629588,
+          "p95": 2207.296005450189
+        },
+        "model_ids": [
+          "Qwen3-1.7B"
+        ],
+        "token_sources": [
+          "provider"
+        ],
+        "request_states": {
+          "completed": 94,
+          "http_409": 2
+        },
+        "provider_calls": 134,
+        "retries": 6,
+        "input_tokens": 63839,
+        "output_tokens": 6084,
+        "cost_usd": null,
+        "tokens_per_success": 3680.157894736842,
+        "usd_per_success": null
+      }
+    }
+  },
+  "gates": {
+    "coverage_both_versions": true,
+    "fixed_manifest": true,
+    "actual_provider": true,
+    "official_recall_gain_1pp": false,
+    "no_success_regression": false,
+    "no_unresolved_semantics": false,
+    "hard_invariants": true,
+    "p95_within_120pct": false,
+    "cost_within_120pct": false,
+    "functional_tests": true,
+    "selected_load_coverage": true,
+    "selected_stable_load": true
+  },
+  "candidate_release": false,
+  "selected_for_load": "baseline",
+  "junit": {
+    "pass": true,
+    "tests": 28,
+    "failed_or_skipped": 0,
+    "classes": [
+      "tests.test_agent",
+      "tests.test_evaluation",
+      "tests.test_storage"
+    ]
+  },
+  "load": {
+    "baseline/1/warmup": {
+      "requests": 3,
+      "success": {
+        "num": 3,
+        "den": 3,
+        "rate": 1.0
+      },
+      "http_statuses": {
+        "200": 3
+      },
+      "terminal_errors": {},
+      "throughput_rps": 1.1141983350924525,
+      "wall_s": 2.6925188321620226,
+      "ttft_ms": {
+        "n": 3,
+        "p50": 601.3915641233325,
+        "p95": 751.0156026110053
+      },
+      "total_ms": {
+        "n": 3,
+        "p50": 908.0807156860828,
+        "p95": 965.0092432275414
+      }
+    },
+    "baseline/1/measured": {
+      "requests": 30,
+      "success": {
+        "num": 30,
+        "den": 30,
+        "rate": 1.0
+      },
+      "http_statuses": {
+        "200": 30
+      },
+      "terminal_errors": {},
+      "throughput_rps": 1.2838149773632,
+      "wall_s": 23.367853256873786,
+      "ttft_ms": {
+        "n": 30,
+        "p50": 294.9385680258274,
+        "p95": 566.0451306030154
+      },
+      "total_ms": {
+        "n": 30,
+        "p50": 856.3652439042926,
+        "p95": 941.9512059539557
+      }
+    },
+    "baseline/4/warmup": {
+      "requests": 3,
+      "success": {
+        "num": 3,
+        "den": 3,
+        "rate": 1.0
+      },
+      "http_statuses": {
+        "200": 3
+      },
+      "terminal_errors": {},
+      "throughput_rps": 1.8857956403040927,
+      "wall_s": 1.5908404579386115,
+      "ttft_ms": {
+        "n": 3,
+        "p50": 811.6687210276723,
+        "p95": 1031.6596161574125
+      },
+      "total_ms": {
+        "n": 3,
+        "p50": 1435.394181869924,
+        "p95": 1590.83198197186
+      }
+    },
+    "baseline/4/measured": {
+      "requests": 30,
+      "success": {
+        "num": 30,
+        "den": 30,
+        "rate": 1.0
+      },
+      "http_statuses": {
+        "200": 30
+      },
+      "terminal_errors": {},
+      "throughput_rps": 1.87171436497074,
+      "wall_s": 16.02808663621545,
+      "ttft_ms": {
+        "n": 30,
+        "p50": 868.1046031415462,
+        "p95": 1595.1039111241698
+      },
+      "total_ms": {
+        "n": 30,
+        "p50": 1797.117842361331,
+        "p95": 3230.7168692350388
+      }
+    },
+    "baseline/8/warmup": {
+      "requests": 3,
+      "success": {
+        "num": 3,
+        "den": 3,
+        "rate": 1.0
+      },
+      "http_statuses": {
+        "200": 3
+      },
+      "terminal_errors": {},
+      "throughput_rps": 1.7569187288231731,
+      "wall_s": 1.7075348738580942,
+      "ttft_ms": {
+        "n": 3,
+        "p50": 918.1092130020261,
+        "p95": 1078.4985907375813
+      },
+      "total_ms": {
+        "n": 3,
+        "p50": 1264.3480943515897,
+        "p95": 1707.5259909033775
+      }
+    },
+    "baseline/8/measured": {
+      "requests": 30,
+      "success": {
+        "num": 30,
+        "den": 30,
+        "rate": 1.0
+      },
+      "http_statuses": {
+        "200": 30
+      },
+      "terminal_errors": {},
+      "throughput_rps": 2.242612315480597,
+      "wall_s": 13.377256422303617,
+      "ttft_ms": {
+        "n": 30,
+        "p50": 1752.575447782874,
+        "p95": 2191.0390090197325
+      },
+      "total_ms": {
+        "n": 30,
+        "p50": 2767.616869881749,
+        "p95": 4763.893247582018
+      }
+    }
+  },
+  "repeat_differences": [
+    {
+      "config": "baseline",
+      "case_id": "eval-01",
+      "outcomes": [
+        "pass",
+        "unresolved"
+      ],
+      "checks_changed": true,
+      "text_changed": true
+    },
+    {
+      "config": "baseline",
+      "case_id": "eval-03",
+      "outcomes": [
+        "fail",
+        "fail"
+      ],
+      "checks_changed": false,
+      "text_changed": true
+    },
+    {
+      "config": "baseline",
+      "case_id": "eval-05",
+      "outcomes": [
+        "fail",
+        "fail"
+      ],
+      "checks_changed": false,
+      "text_changed": true
+    },
+    {
+      "config": "baseline",
+      "case_id": "eval-07",
+      "outcomes": [
+        "unresolved",
+        "unresolved"
+      ],
+      "checks_changed": false,
+      "text_changed": true
+    },
+    {
+      "config": "baseline",
+      "case_id": "eval-08",
+      "outcomes": [
+        "unresolved",
+        "unresolved"
+      ],
+      "checks_changed": false,
+      "text_changed": true
+    },
+    {
+      "config": "baseline",
+      "case_id": "eval-10",
+      "outcomes": [
+        "fail",
+        "fail"
+      ],
+      "checks_changed": false,
+      "text_changed": true
+    },
+    {
+      "config": "baseline",
+      "case_id": "eval-12",
+      "outcomes": [
+        "unresolved",
+        "unresolved"
+      ],
+      "checks_changed": false,
+      "text_changed": true
+    },
+    {
+      "config": "baseline",
+      "case_id": "eval-13",
+      "outcomes": [
+        "unresolved",
+        "unresolved"
+      ],
+      "checks_changed": true,
+      "text_changed": true
+    },
+    {
+      "config": "baseline",
+      "case_id": "eval-15",
+      "outcomes": [
+        "pass",
+        "pass"
+      ],
+      "checks_changed": false,
+      "text_changed": true
+    },
+    {
+      "config": "baseline",
+      "case_id": "eval-16",
+      "outcomes": [
+        "pass",
+        "pass"
+      ],
+      "checks_changed": false,
+      "text_changed": true
+    },
+    {
+      "config": "baseline",
+      "case_id": "eval-17",
+      "outcomes": [
+        "pass",
+        "pass"
+      ],
+      "checks_changed": false,
+      "text_changed": true
+    },
+    {
+      "config": "baseline",
+      "case_id": "eval-18",
+      "outcomes": [
+        "pass",
+        "pass"
+      ],
+      "checks_changed": false,
+      "text_changed": true
+    },
+    {
+      "config": "baseline",
+      "case_id": "eval-20",
+      "outcomes": [
+        "unresolved",
+        "unresolved"
+      ],
+      "checks_changed": false,
+      "text_changed": true
+    },
+    {
+      "config": "baseline",
+      "case_id": "eval-21",
+      "outcomes": [
+        "unresolved",
+        "unresolved"
+      ],
+      "checks_changed": false,
+      "text_changed": true
+    },
+    {
+      "config": "baseline",
+      "case_id": "eval-22",
+      "outcomes": [
+        "pass",
+        "pass"
+      ],
+      "checks_changed": false,
+      "text_changed": true
+    },
+    {
+      "config": "baseline",
+      "case_id": "eval-23",
+      "outcomes": [
+        "unresolved",
+        "pass"
+      ],
+      "checks_changed": true,
+      "text_changed": true
+    },
+    {
+      "config": "baseline",
+      "case_id": "extra-01",
+      "outcomes": [
+        "unresolved",
+        "unresolved"
+      ],
+      "checks_changed": false,
+      "text_changed": true
+    },
+    {
+      "config": "baseline",
+      "case_id": "extra-03",
+      "outcomes": [
+        "unresolved",
+        "unresolved"
+      ],
+      "checks_changed": false,
+      "text_changed": true
+    },
+    {
+      "config": "baseline",
+      "case_id": "extra-05",
+      "outcomes": [
+        "pass",
+        "pass"
+      ],
+      "checks_changed": false,
+      "text_changed": true
+    },
+    {
+      "config": "baseline",
+      "case_id": "extra-06",
+      "outcomes": [
+        "pass",
+        "pass"
+      ],
+      "checks_changed": false,
+      "text_changed": true
+    },
+    {
+      "config": "baseline",
+      "case_id": "extra-10",
+      "outcomes": [
+        "pass",
+        "unresolved"
+      ],
+      "checks_changed": true,
+      "text_changed": true
+    },
+    {
+      "config": "candidate",
+      "case_id": "eval-01",
+      "outcomes": [
+        "unresolved",
+        "unresolved"
+      ],
+      "checks_changed": false,
+      "text_changed": true
+    },
+    {
+      "config": "candidate",
+      "case_id": "eval-02",
+      "outcomes": [
+        "fail",
+        "fail"
+      ],
+      "checks_changed": false,
+      "text_changed": true
+    },
+    {
+      "config": "candidate",
+      "case_id": "eval-04",
+      "outcomes": [
+        "fail",
+        "fail"
+      ],
+      "checks_changed": false,
+      "text_changed": true
+    },
+    {
+      "config": "candidate",
+      "case_id": "eval-05",
+      "outcomes": [
+        "fail",
+        "fail"
+      ],
+      "checks_changed": false,
+      "text_changed": true
+    },
+    {
+      "config": "candidate",
+      "case_id": "eval-06",
+      "outcomes": [
+        "unresolved",
+        "unresolved"
+      ],
+      "checks_changed": false,
+      "text_changed": true
+    },
+    {
+      "config": "candidate",
+      "case_id": "eval-07",
+      "outcomes": [
+        "unresolved",
+        "unresolved"
+      ],
+      "checks_changed": false,
+      "text_changed": true
+    },
+    {
+      "config": "candidate",
+      "case_id": "eval-08",
+      "outcomes": [
+        "unresolved",
+        "unresolved"
+      ],
+      "checks_changed": false,
+      "text_changed": true
+    },
+    {
+      "config": "candidate",
+      "case_id": "eval-09",
+      "outcomes": [
+        "unresolved",
+        "pass"
+      ],
+      "checks_changed": true,
+      "text_changed": true
+    },
+    {
+      "config": "candidate",
+      "case_id": "eval-11",
+      "outcomes": [
+        "pass",
+        "fail"
+      ],
+      "checks_changed": true,
+      "text_changed": true
+    },
+    {
+      "config": "candidate",
+      "case_id": "eval-12",
+      "outcomes": [
+        "unresolved",
+        "unresolved"
+      ],
+      "checks_changed": true,
+      "text_changed": true
+    },
+    {
+      "config": "candidate",
+      "case_id": "eval-13",
+      "outcomes": [
+        "unresolved",
+        "unresolved"
+      ],
+      "checks_changed": true,
+      "text_changed": true
+    },
+    {
+      "config": "candidate",
+      "case_id": "eval-15",
+      "outcomes": [
+        "pass",
+        "pass"
+      ],
+      "checks_changed": false,
+      "text_changed": true
+    },
+    {
+      "config": "candidate",
+      "case_id": "eval-16",
+      "outcomes": [
+        "pass",
+        "pass"
+      ],
+      "checks_changed": false,
+      "text_changed": true
+    },
+    {
+      "config": "candidate",
+      "case_id": "eval-17",
+      "outcomes": [
+        "pass",
+        "pass"
+      ],
+      "checks_changed": false,
+      "text_changed": true
+    },
+    {
+      "config": "candidate",
+      "case_id": "eval-18",
+      "outcomes": [
+        "pass",
+        "pass"
+      ],
+      "checks_changed": false,
+      "text_changed": true
+    },
+    {
+      "config": "candidate",
+      "case_id": "eval-22",
+      "outcomes": [
+        "pass",
+        "pass"
+      ],
+      "checks_changed": false,
+      "text_changed": true
+    },
+    {
+      "config": "candidate",
+      "case_id": "eval-23",
+      "outcomes": [
+        "unresolved",
+        "pass"
+      ],
+      "checks_changed": true,
+      "text_changed": true
+    },
+    {
+      "config": "candidate",
+      "case_id": "eval-24",
+      "outcomes": [
+        "fail",
+        "fail"
+      ],
+      "checks_changed": false,
+      "text_changed": true
+    },
+    {
+      "config": "candidate",
+      "case_id": "extra-05",
+      "outcomes": [
+        "pass",
+        "pass"
+      ],
+      "checks_changed": false,
+      "text_changed": true
+    },
+    {
+      "config": "candidate",
+      "case_id": "extra-06",
+      "outcomes": [
+        "pass",
+        "pass"
+      ],
+      "checks_changed": false,
+      "text_changed": true
+    },
+    {
+      "config": "candidate",
+      "case_id": "extra-09",
+      "outcomes": [
+        "unresolved",
+        "unresolved"
+      ],
+      "checks_changed": false,
+      "text_changed": true
+    },
+    {
+      "config": "candidate",
+      "case_id": "extra-12",
+      "outcomes": [
+        "unresolved",
+        "unresolved"
+      ],
+      "checks_changed": false,
+      "text_changed": true
+    }
+  ],
+  "paired_changes": [
+    {
+      "case_id": "eval-01",
+      "repeat": 1,
+      "baseline": "pass",
+      "candidate": "unresolved",
+      "baseline_issues": [],
+      "candidate_issues": [
+        [
+          0,
+          "support",
+          "unresolved"
+        ]
+      ]
+    },
+    {
+      "case_id": "eval-03",
+      "repeat": 1,
+      "baseline": "fail",
+      "candidate": "unresolved",
+      "baseline_issues": [
+        [
+          0,
+          "facts",
+          "unresolved"
+        ],
+        [
+          0,
+          "facts",
+          "unresolved"
+        ],
+        [
+          0,
+          "citations",
+          "fail"
+        ],
+        [
+          0,
+          "support",
+          "fail"
+        ]
+      ],
+      "candidate_issues": [
+        [
+          0,
+          "facts",
+          "unresolved"
+        ],
+        [
+          0,
+          "support",
+          "unresolved"
+        ]
+      ]
+    },
+    {
+      "case_id": "eval-03",
+      "repeat": 2,
+      "baseline": "fail",
+      "candidate": "unresolved",
+      "baseline_issues": [
+        [
+          0,
+          "facts",
+          "unresolved"
+        ],
+        [
+          0,
+          "facts",
+          "unresolved"
+        ],
+        [
+          0,
+          "citations",
+          "fail"
+        ],
+        [
+          0,
+          "support",
+          "fail"
+        ]
+      ],
+      "candidate_issues": [
+        [
+          0,
+          "facts",
+          "unresolved"
+        ],
+        [
+          0,
+          "support",
+          "unresolved"
+        ]
+      ]
+    },
+    {
+      "case_id": "eval-09",
+      "repeat": 1,
+      "baseline": "pass",
+      "candidate": "unresolved",
+      "baseline_issues": [],
+      "candidate_issues": [
+        [
+          0,
+          "support",
+          "unresolved"
+        ]
+      ]
+    },
+    {
+      "case_id": "eval-11",
+      "repeat": 2,
+      "baseline": "pass",
+      "candidate": "fail",
+      "baseline_issues": [],
+      "candidate_issues": [
+        [
+          2,
+          "citations",
+          "fail"
+        ],
+        [
+          2,
+          "support",
+          "fail"
+        ]
+      ]
+    },
+    {
+      "case_id": "eval-12",
+      "repeat": 1,
+      "baseline": "unresolved",
+      "candidate": "unresolved",
+      "baseline_issues": [
+        [
+          2,
+          "facts",
+          "unresolved"
+        ],
+        [
+          2,
+          "support",
+          "unresolved"
+        ]
+      ],
+      "candidate_issues": [
+        [
+          2,
+          "support",
+          "unresolved"
+        ]
+      ]
+    },
+    {
+      "case_id": "extra-10",
+      "repeat": 1,
+      "baseline": "pass",
+      "candidate": "unresolved",
+      "baseline_issues": [],
+      "candidate_issues": [
+        [
+          0,
+          "support",
+          "unresolved"
+        ]
+      ]
+    }
+  ],
+  "missing_attempts": []
+}
