@@ -53,7 +53,8 @@ def scope(headers) -> str:
 
 
 def configuration(name: str) -> dict:
-    if name not in ("baseline", "candidate"):
+    from . import CONFIGURATIONS
+    if name not in CONFIGURATIONS:
         raise ValueError("Неизвестная конфигурация")
     return json.loads((ROOT / "config" / f"{name}.json").read_text())
 

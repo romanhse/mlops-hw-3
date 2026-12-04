@@ -16,6 +16,8 @@ from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from . import model, runtime_store as store, storage
+from . import CONFIGURATIONS
+from .retrieval import terms
 from .common import auth, db, scope
 from .tool_models import TOOLS
 
@@ -74,7 +76,7 @@ class Access:
             self.fault=req.headers.get("x-nimbus-fault")
         elif any(k in req.headers for k in ("x-nimbus-fault","x-nimbus-config")):
             raise HTTPException(403,"evaluation_namespace_required")
-        if self.config not in ("baseline","candidate"):
+        if self.config not in CONFIGURATIONS:
             raise HTTPException(422,"unknown_config")
         self.cfg=model.config(self.config)
         self.secrets=[self.bearer.removeprefix("Bearer "),self.domain_headers["X-Service-Key"],
@@ -158,8 +160,9 @@ def redact_context(value,ac):
 
 def prepare_context(ac,question,evidence,docs,mem,hist):
     ctx={"question":question,"api":redact_context(evidence,ac),"documents":[],"memory":[],"history":[]}
+    version=ac.cfg.get("prompt_version",model.PROMPT_VERSION)
     def fits():
-        return len(model.ANSWER_PROMPT)+len(model.render("answer",ctx))<=ac.cfg["max_context_chars"]
+        return len(model.system_prompt("answer",version))+len(model.render("answer",ctx,version))<=ac.cfg["max_context_chars"]
     for field,items in (("documents",docs),("memory",mem),("history",list(reversed(hist)))):
         for item in items:
             ctx[field].append(redact_context(item,ac))
@@ -216,6 +219,49 @@ async def filtered(chunks):
         yield sanitise(buffer)
 
 
+async def grounded_answer(run, ctx):
+    docs=ctx["documents"]
+    if docs:
+        parts=[]
+        async with aclosing(model.generate(run,"select",ctx)) as output:
+            async for part in output:
+                parts.append(part)
+        try:
+            selected=json.loads("".join(parts))["sources"]
+            if not isinstance(selected,list) or any(type(i) is not int or not 1<=i<=len(docs) for i in selected):
+                raise ValueError()
+        except (ValueError,TypeError,KeyError) as exc:
+            raise model.AgentError("invalid_source_selection") from exc
+        chosen={i-1 for i in selected}
+        query_terms=set(terms(ctx["question"]))
+        def title_overlap(doc):
+            return len(query_terms.intersection(terms(doc["title"])))
+        # A direct title match is useful corroboration when a small selector returns an unrelated passage.
+        if chosen and title_overlap(docs[0])>=2:
+            chosen.add(0)
+            chosen={i for i in chosen if title_overlap(docs[i]) or docs[i]["scope"]=="tenant"}
+        if chosen:
+            for i,doc in enumerate(docs):
+                if doc["scope"]=="tenant" and len(query_terms.intersection(terms(doc["text"])))>=2:
+                    chosen.add(i)
+        docs=sorted((doc for i,doc in enumerate(docs) if i in chosen),key=lambda d:d["scope"]!="tenant")
+        ctx={**ctx,"documents":docs}
+    if not docs and not ctx["api"] and not ctx["memory"]:
+        yield "В доступных источниках нет сведений по этому вопросу."
+        return
+    answer=[]
+    async with aclosing(filtered(model.generate(run,"answer",ctx))) as output:
+        async for part in output:
+            answer.append(part)
+            yield part
+    incident=ctx["api"].get("get_service_status",{}).get("incident_id")
+    if incident and incident not in "".join(answer):
+        yield f" Инцидент {incident}."
+    labels=list(dict.fromkeys(f"[{doc['document_id']} v{doc['version']}]" for doc in docs))
+    if labels:
+        yield " " + " ".join(labels)
+
+
 async def collect(run,ac,msg):
     stamp=time.monotonic()
     hist=await worker(store.history,ac.namespace,ac.owner,msg.session,run.cfg["history_messages"],True)
@@ -245,6 +291,22 @@ async def collect(run,ac,msg):
     except (ValidationError,ValueError) as exc:
         raise model.AgentError("invalid_tool_command") from exc
     actions=list(plan.actions)
+    if run.cfg["prompt_version"]=="grounded-v2" and not set(actions).intersection({"remember","draft","get_ticket"}):
+        question=msg.text.casefold().replace("ё","е")
+        asking_memory=re.search(r"просил[аи]?|предпочитаю|сохраненн\w* (?:личн\w* )?заметк|запомни[лт]",question)
+        if asking_memory:
+            actions=["recall"]
+        elif "тариф" in question and re.search(r"мой|моей|у нас|нашей|текущ|действующ|сейчас",question):
+            if re.search(r"(?:какой|назови|проверь|покажи).{0,55}тариф",question):
+                actions=["get_account"]
+                if re.search(r"доступ|разреш|поддерж|мож[нт]|лимит|\bsso\b|\bsaml\b",question):
+                    actions.append("search_knowledge")
+            elif "search_knowledge" in actions and "get_account" not in actions:
+                actions.insert(0,"get_account")
+        if "get_service_status" in actions and "search_knowledge" in actions:
+            live_request=re.search(r"авари|инцидент|перебо|проблем|сбой|сбои|статус|работает ли|не работает|недоступ|замедл|outage|status",question)
+            if not live_request:
+                actions.remove("get_service_status")
     # A specific ticket reference and regional live status have protocol prerequisites.
     # Preserve the exact ID returned by the domain service, including case.
     identifiers=re.findall(r"(?<![\w-])T[0-9][A-Za-z0-9-]{0,62}(?![\w-])",msg.text)
@@ -262,6 +324,8 @@ async def collect(run,ac,msg):
             actions=[x for x in actions if x!="get_account"]
         if "search_knowledge" not in actions:
             actions.append("search_knowledge")
+        if run.cfg["prompt_version"]=="grounded-v2" and not PLAN_NAME.search(msg.text) and "get_account" not in actions:
+            actions.insert(0,"get_account")
     if "get_service_status" in actions and "get_account" not in actions:
         actions.insert(0,"get_account")
     if run.fault=="tool_limit" or len(actions)>run.cfg["max_tools"]:
@@ -296,7 +360,10 @@ async def collect(run,ac,msg):
             except Exception as exc:
                 run.span("search",stamp,"vector_unavailable")
                 raise model.AgentError("vector_unavailable") from exc
-            docs=[{k:r[k] for k in ("document_id","version","chunk_id","title","text")} for r in all_docs if r["allowed_for_context"]]
+            fields=("document_id","version","chunk_id","title","text")
+            if run.cfg["prompt_version"]=="grounded-v2":
+                fields+=("scope",)
+            docs=[{k:r[k] for k in fields} for r in all_docs if r["allowed_for_context"]]
             run.span("tool",stamp,tool=action,args={"query":msg.text},result={"count":len(all_docs)})
             run.span("search",stamp,results=[{k:v for k,v in r.items() if k in
                 ("document_id","version","chunk_id","score","allowed_for_context","index_version","scope","source_kind")} for r in all_docs],
@@ -317,6 +384,11 @@ async def collect(run,ac,msg):
     if draft and draft[1]["priority"]=="P1":
         if evidence.get("get_service_status",{}).get("status")!="outage":
             draft[1]["priority"]="P2"
+    if run.cfg["prompt_version"]=="grounded-v2":
+        if set(actions)<= {"get_account","get_service_status","get_ticket"}:
+            mem,history=[],[]
+        elif actions==["recall"]:
+            history=[]
     ctx=prepare_context(ac,msg.text,evidence,docs,mem,history)
     for span in run.spans:
         if span["name"]=="search":
@@ -423,6 +495,8 @@ async def chat(req:Request,body:Chat):
                         chunks=single_chunk("Обращение не найдено или у Вас нет доступа к нему.")
                     elif size_answer:
                         chunks=single_chunk(size_answer)
+                    elif run.cfg["prompt_version"]=="grounded-v2":
+                        chunks=grounded_answer(run,ctx)
                     else:
                         chunks=filtered(model.generate(run,"answer",ctx))
                 stamp=time.monotonic()

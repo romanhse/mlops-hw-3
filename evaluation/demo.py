@@ -1,5 +1,6 @@
 """Observable before and after effects on a private worker, without touching shared sessions."""
 import json
+import re
 
 from .client import Client, private_worker
 from .runner import Journal, initialize, namespace, snapshot
@@ -12,10 +13,14 @@ def demo(args):
     out = Journal(args.output)
     failures=[]
     def record(action,ok,evidence):
-        out.write({"kind":"demo","namespace":ns,"action":action,"passed":bool(ok),"evidence":evidence})
+        row={"kind":"demo","namespace":ns,"action":action,"passed":bool(ok),"evidence":evidence}
+        out.write(row)
         if not ok:
             failures.append(action)
-        print(action,"OK" if ok else "FAIL",flush=True)
+        if getattr(args,"stream_json",False):
+            print(json.dumps(row,ensure_ascii=False),flush=True)
+        else:
+            print(action,"OK" if ok else "FAIL",flush=True)
 
     def transcript(client,question,session,key,fault=None):
         answer=client.chat("alice",session,question,key,fault)
@@ -24,7 +29,7 @@ def demo(args):
 
     try:
         initialize(ns)
-        with private_worker("baseline") as (url,first_pid,restart):
+        with private_worker(args.config) as (url,first_pid,restart):
             client=Client(url,ns,None)
             try:
                 first=transcript(client,"Каков документированный лимит одного файла для тарифа Team?","demo","first")
@@ -34,12 +39,14 @@ def demo(args):
                        s.get("result",{}).get("plan")=="Team" for s in live["trace"].get("spans",[])) and "team" in live["answer"].lower(),live)
                 saved=client.request("PUT","/memory/client_os","alice",{"value":"Linux"})
                 recall=transcript(client,"Для какой операционной системы я просил инструкции?","new_dialog","recall")
-                record("Память в новом диалоге",saved["status"]==200 and "linux" in recall["answer"].lower(),{"save":saved,"read":recall})
+                recall_text=re.sub(r"\[[^\]]+\]","",recall["answer"])
+                record("Память в новом диалоге",saved["status"]==200 and bool(re.search(r"\blinux\b",recall_text,re.I)),{"save":saved,"read":recall})
                 before=snapshot(ns)
                 draft=transcript(client,"Подготовь обращение в поддержку: загрузка большого файла прерывается.","demo","draft")
                 pid=draft["result"].get("proposal_id")
                 prepared=snapshot(ns)
-                record("Предложение без записи",bool(pid) and before["tickets"]==prepared["tickets"],draft)
+                record("Предложение без записи",bool(pid) and before["tickets"]==prepared["tickets"],
+                       {**draft,"tickets_before":len(before["tickets"]),"tickets_after":len(prepared["tickets"])})
                 if pid:
                     body={"session":"demo","proposal_id":pid,"idempotency_key":"demo-confirm"}
                     first_confirm=client.request("POST","/confirm","alice",body,"lost_write_response_once")
@@ -71,7 +78,8 @@ def demo(args):
                        {"before":old,"after":new})
                 history=client.request("GET","/history/demo","alice")["result"]["messages"]
                 pids=[first_pid]
-                for n,config in enumerate(("candidate","baseline")):
+                switches = ("candidate", "baseline") if args.config == "baseline" else ("baseline", args.config, "baseline")
+                for n,config in enumerate(switches):
                     pids.append(restart(config))
                     carried=client.request("GET","/history/demo","alice")["result"]["messages"]
                     q=transcript(client,"Какой лимит одного файла на Team?","demo","version-"+str(n))

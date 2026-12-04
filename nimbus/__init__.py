@@ -1,0 +1,1 @@
+CONFIGURATIONS = ("baseline", "candidate", "grounded")

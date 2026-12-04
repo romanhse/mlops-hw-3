@@ -4,6 +4,7 @@ import json
 import os
 import socket
 import threading
+from contextlib import aclosing
 import time
 from types import SimpleNamespace
 from uuid import uuid4
@@ -270,6 +271,29 @@ def test_grounding_uses_current_retrieved_version_for_file_arithmetic():
     answer=agent.comparison("Можно загрузить файл 300 МиБ на Team?",ctx)
     assert "укладывается" in answer and "[upload_limits v8]" in answer
     assert agent.comparison("Можно загрузить файл 300 МиБ на Team?",{"documents":[],"api":{}}) is None
+
+
+def test_grounded_response_cites_selected_current_sources(monkeypatch):
+    docs=[
+        {"document_id":"archive","version":4,"title":"Срок архива документов","text":"Архив доступен пять лет.","scope":"public"},
+        {"document_id":"export","version":2,"title":"Экспорт записей","text":"Можно выгрузить таблицу.","scope":"public"},
+    ]
+    ctx={"question":"Какой срок архива документов?", "documents":docs, "api":{}, "memory":[], "history":[]}
+    phases=[]
+    async def provider(run,phase,context):
+        phases.append(phase)
+        if phase=="select":
+            yield '{"sources":[1]}'
+        else:
+            assert context["documents"]==[docs[0]]
+            yield "Архив доступен пять лет."
+    monkeypatch.setattr(model,"generate",provider)
+    async def read(context):
+        async with aclosing(agent.grounded_answer(None,context)) as output:
+            return "".join([piece async for piece in output])
+    assert asyncio.run(read(ctx))=="Архив доступен пять лет. [archive v4]"
+    assert "нет сведений" in asyncio.run(read({**ctx,"documents":[]}))
+    assert phases==["select","answer"]
 
 
 def test_url_filter_across_provider_chunks():

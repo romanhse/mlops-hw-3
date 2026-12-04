@@ -1,6 +1,7 @@
 import argparse
 import json
 import os
+from nimbus import CONFIGURATIONS
 
 from .runner import Journal, jsonl, run
 
@@ -12,7 +13,7 @@ def main():
         p=commands.add_parser(action)
         if action in ("run","load","demo"):
             p.add_argument("--base",default=os.environ.get("NIMBUS_AGENT_URL",os.getenv("NIMBUS_BASE_URL","http://127.0.0.1:8000")))
-            p.add_argument("--config",default="baseline",choices=["baseline","candidate"])
+            p.add_argument("--config",default="baseline",choices=CONFIGURATIONS)
         if action in ("run","load","review","demo"):
             p.add_argument("--output",required=True)
         if action=="run":
@@ -22,9 +23,12 @@ def main():
             p.add_argument("--workers",type=int,default=2)
         if action=="load":
             p.add_argument("--concurrency",type=int,choices=[1,4,8],required=True)
+        if action=="demo":
+            p.add_argument("--stream-json",action="store_true",help="Печатать результаты шагов по мере выполнения")
         if action in ("summary","review","gate"):
             p.add_argument("raw",nargs="+")
         if action in ("summary","gate"):
+            p.add_argument("--challenger", choices=CONFIGURATIONS[1:], default="candidate")
             p.add_argument("--load",nargs="*",default=[])
             p.add_argument("--junit")
     args=parser.parse_args()
@@ -49,7 +53,7 @@ def main():
             finally:
                 out.close()
         else:
-            result=summarize(attempts,[r for p in args.load for r in jsonl(p)],args.junit)
+            result=summarize(attempts,[r for p in args.load for r in jsonl(p)],args.junit,args.challenger)
             print(json.dumps(result,ensure_ascii=False,indent=2))
             if args.command=="gate" and not result["candidate_release"]:
                 raise SystemExit(2)

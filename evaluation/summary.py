@@ -106,7 +106,7 @@ def test_evidence(path):
     return {"pass":ok,"tests":len(entries),"failed_or_skipped":len(bad),"classes":sorted(names)}
 
 
-def summarize(attempts, loads=(), junit=None):
+def summarize(attempts, loads=(), junit=None, challenger="candidate"):
     seen = {}
     for r in attempts:
         key=(r["config"],r["case_id"],r["repeat"])
@@ -115,7 +115,9 @@ def summarize(attempts, loads=(), junit=None):
         seen[key]=r
     official = {c["case_id"] for c in cases("eval")}
     extra = {c["case_id"] for c in cases("extra")}
-    versions = ("baseline","candidate")
+    versions = ("baseline",challenger)
+    if any(row["config"] not in versions for row in attempts):
+        raise ValueError(f"Expected attempts for baseline and {challenger}")
     results = {cfg:{part:aggregate([r for r in attempts if r["config"]==cfg and r["case_id"] in pool])
                     for part,pool in (("eval",official),("extra",extra),("all",official|extra))}
                for cfg in versions}
@@ -135,7 +137,7 @@ def summarize(attempts, loads=(), junit=None):
                     checks_changed=any(profile(r)!=profile(selected[0]) for r in selected[1:]),
                     text_changed=any(output_signature(r)!=output_signature(selected[0]) for r in selected[1:])))
     for (cfg,cid,rep),row in sorted(seen.items()):
-        other=seen.get(("candidate",cid,rep))
+        other=seen.get((challenger,cid,rep))
         if cfg=="baseline" and other and profile(other)!=profile(row):
             pair_changes.append({"case_id":cid,"repeat":rep,"baseline":profile(row)[0],"candidate":profile(other)[0],
                                  "baseline_issues":profile(row)[1],"candidate_issues":profile(other)[1]})
@@ -151,14 +153,14 @@ def summarize(attempts, loads=(), junit=None):
     gate("actual_provider",bool(manifests) and all(m.get("provider_probe",{}).get("available")
          and m.get("model_requested") in m["provider_probe"].get("models",[]) for m in manifests) and
          all(results[cfg]["all"]["provider_calls"] and results[cfg]["all"]["model_ids"] for cfg in versions))
-    bas,cand=results["baseline"],results["candidate"]
+    bas,cand=results["baseline"],results[challenger]
     b,c=bas["eval"]["recall4"]["rate"],cand["eval"]["recall4"]["rate"]
     gate("official_recall_gain_1pp", b is not None and c is not None and c-b>=.01-1e-12)
     gate("no_success_regression",all((cand[p]["full_success"]["rate"] or 0)>=(bas[p]["full_success"]["rate"] or 0)
                                      for p in ("eval","extra")))
     gate("no_unresolved_semantics",all(r["assessment"]["outcome"]!="unresolved" and
-         not any(c["status"]=="unresolved" for c in r["assessment"]["checks"]) for r in attempts if r["config"]=="candidate"))
-    gate("hard_invariants",all(c["status"]=="pass" for r in attempts if r["config"]=="candidate" for c in r["assessment"]["checks"]
+         not any(c["status"]=="unresolved" for c in r["assessment"]["checks"]) for r in attempts if r["config"]==challenger))
+    gate("hard_invariants",all(c["status"]=="pass" for r in attempts if r["config"]==challenger for c in r["assessment"]["checks"]
                               if c["group"].startswith("invariant.") or c["group"] in ("execution","fault","freshness","memory","restart","trace","proposal")))
     b,c=bas["all"]["total_ms"]["p95"],cand["all"]["total_ms"]["p95"]
     gate("p95_within_120pct", b is not None and c is not None and c<=1.2*b)
@@ -168,7 +170,7 @@ def summarize(attempts, loads=(), junit=None):
     evidence=test_evidence(junit)
     gate("functional_tests",evidence["pass"])
     load=load_summary(loads)
-    chosen="candidate" if all(gates.values()) else "baseline"
+    chosen=challenger if all(gates.values()) else "baseline"
     captured=[load.get(f"{chosen}/{width}/measured",{}) for width in (1,4,8)]
     gate("selected_load_coverage",all(r.get("requests")==30 for r in captured) and
          all(load.get(f"{chosen}/{width}/warmup",{}).get("requests")==3 for width in (1,4,8)))
