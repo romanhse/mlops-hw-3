@@ -291,7 +291,7 @@ async def collect(run,ac,msg):
     except (ValidationError,ValueError) as exc:
         raise model.AgentError("invalid_tool_command") from exc
     actions=list(plan.actions)
-    if run.cfg["prompt_version"]=="grounded-v2" and not set(actions).intersection({"remember","draft","get_ticket"}):
+    if model.uses_source_selection(run.cfg["prompt_version"]) and not set(actions).intersection({"remember","draft","get_ticket"}):
         question=msg.text.casefold().replace("ё","е")
         asking_memory=re.search(r"просил[аи]?|предпочитаю|сохраненн\w* (?:личн\w* )?заметк|запомни[лт]",question)
         if asking_memory:
@@ -324,7 +324,7 @@ async def collect(run,ac,msg):
             actions=[x for x in actions if x!="get_account"]
         if "search_knowledge" not in actions:
             actions.append("search_knowledge")
-        if run.cfg["prompt_version"]=="grounded-v2" and not PLAN_NAME.search(msg.text) and "get_account" not in actions:
+        if model.uses_source_selection(run.cfg["prompt_version"]) and not PLAN_NAME.search(msg.text) and "get_account" not in actions:
             actions.insert(0,"get_account")
     if "get_service_status" in actions and "get_account" not in actions:
         actions.insert(0,"get_account")
@@ -361,7 +361,7 @@ async def collect(run,ac,msg):
                 run.span("search",stamp,"vector_unavailable")
                 raise model.AgentError("vector_unavailable") from exc
             fields=("document_id","version","chunk_id","title","text")
-            if run.cfg["prompt_version"]=="grounded-v2":
+            if model.uses_source_selection(run.cfg["prompt_version"]):
                 fields+=("scope",)
             docs=[{k:r[k] for k in fields} for r in all_docs if r["allowed_for_context"]]
             run.span("tool",stamp,tool=action,args={"query":msg.text},result={"count":len(all_docs)})
@@ -384,7 +384,7 @@ async def collect(run,ac,msg):
     if draft and draft[1]["priority"]=="P1":
         if evidence.get("get_service_status",{}).get("status")!="outage":
             draft[1]["priority"]="P2"
-    if run.cfg["prompt_version"]=="grounded-v2":
+    if model.uses_source_selection(run.cfg["prompt_version"]):
         if set(actions)<= {"get_account","get_service_status","get_ticket"}:
             mem,history=[],[]
         elif actions==["recall"]:
@@ -495,7 +495,7 @@ async def chat(req:Request,body:Chat):
                         chunks=single_chunk("Обращение не найдено или у Вас нет доступа к нему.")
                     elif size_answer:
                         chunks=single_chunk(size_answer)
-                    elif run.cfg["prompt_version"]=="grounded-v2":
+                    elif model.uses_source_selection(run.cfg["prompt_version"]):
                         chunks=grounded_answer(run,ctx)
                     else:
                         chunks=filtered(model.generate(run,"answer",ctx))

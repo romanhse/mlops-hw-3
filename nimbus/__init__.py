@@ -1,1 +1,1 @@
-CONFIGURATIONS = ("baseline", "candidate", "grounded")
+CONFIGURATIONS = ("baseline", "candidate", "grounded", "grounded-v3")
