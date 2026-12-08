@@ -70,5 +70,5 @@ def db(ns: str):
             key = int.from_bytes(hashlib.sha256(schema.encode()).digest()[:8], "big", signed=True)
             conn.execute("SELECT pg_advisory_xact_lock(%s)", (key,))
             conn.execute(sql.SQL("CREATE SCHEMA IF NOT EXISTS {}").format(sql.Identifier(schema)))
-        conn.execute(sql.SQL("SET LOCAL search_path TO {}, pg_catalog").format(sql.Identifier(schema)))
+        conn.execute(sql.SQL("SET LOCAL search_path TO {}, nimbus_ext, pg_catalog").format(sql.Identifier(schema)))
         yield conn

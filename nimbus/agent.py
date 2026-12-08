@@ -591,7 +591,7 @@ async def health():
     def postgres():
         with db("main") as con:
             con.execute("SELECT 1").fetchone()
-            return True
+            return storage.vector_backend(con)
     async def check(url,headers=None):
         try:
             async with httpx.AsyncClient(timeout=3,trust_env=False) as client:
@@ -600,5 +600,6 @@ async def health():
             return False
     pg,domain_ok,llm=await asyncio.gather(worker(postgres),check(domain_url()+"/health"),
                                            check(model.base_url()+"/models",model.headers()),return_exceptions=True)
-    return {"status":"ok" if pg is True and domain_ok is True else "degraded",
-            "postgres":pg is True,"domain":domain_ok is True,"llm":llm is True}
+    pg_ok=isinstance(pg,str)
+    return {"status":"ok" if pg_ok and domain_ok is True else "degraded",
+            "postgres":pg_ok,"vector_store":pg if pg_ok else None,"domain":domain_ok is True,"llm":llm is True}

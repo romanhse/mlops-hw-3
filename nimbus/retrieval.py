@@ -80,7 +80,8 @@ def rank(rows, query, weight):
     document_frequency = Counter(term for doc in documents for term in set(doc))
     average_length = sum(map(len, documents)) / max(1, len(documents)) or 1.0
     for i, row in enumerate(rows):
-        similarity = cosine(row.pop("embedding"), query_vector)
+        # pgvector returns the same cosine from SQL; the real[] fallback computes it here.
+        similarity = row.pop("similarity") if "similarity" in row else cosine(row.pop("embedding"), query_vector)
         lexical = 0.0
         if weight:
             counts = Counter(documents[i])

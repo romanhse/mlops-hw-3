@@ -163,3 +163,27 @@ def test_http_lost_response_and_private_auth(ns, monkeypatch):
         replay = client.post("/tools/create_ticket", headers=fault_headers, json=ticket_fields)
         assert replay.status_code == 200
         assert replay.json()["ticket_id"] == domain_call(ns, alice, "create_ticket", ticket_fields)["ticket_id"]
+
+
+def test_pgvector_ranking_matches_exact_cosine(ns):
+    """pgvector must not change which chunks are retrieved compared with the exact real[] baseline."""
+    from nimbus.retrieval import cosine, embedding
+    from nimbus.storage import vector_backend
+    with db(ns) as conn:
+        backend = vector_backend(conn)
+        if backend != "pgvector":
+            pytest.skip("PostgreSQL without pgvector uses the real[] fallback")
+        rows = conn.execute("""
+            SELECT c.chunk_id, c.embedding::real[] AS embedding FROM knowledge_versions v
+            JOIN knowledge_chunks c USING(document_id,version) WHERE v.status='current' AND v.scope='public'""").fetchall()
+    for query in ("Каков лимит файла на тарифе Team?", "Сколько хранится корзина", "SAML SSO вход"):
+        hits = search(ns, alice, query, config={"bm25_weight": 0}, k=4)
+        assert {hit["vector_backend"] for hit in hits} == {"pgvector"}
+        q = embedding(query)
+        exact = {row["chunk_id"]: cosine(row["embedding"], q) for row in rows}
+        for hit in hits:
+            if hit["chunk_id"] in exact:
+                assert abs(hit["score"] - exact[hit["chunk_id"]]) < 1e-5
+        expected = sorted(exact, key=lambda chunk: (-exact[chunk], chunk))
+        public_hits = [hit["chunk_id"] for hit in hits if hit["chunk_id"] in exact]
+        assert public_hits == [chunk for chunk in expected if chunk in public_hits]

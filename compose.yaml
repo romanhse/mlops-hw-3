@@ -20,7 +20,7 @@ x-app: &app
       condition: service_healthy
 services:
   postgres:
-    image: postgres:16.10-bookworm
+    image: pgvector/pgvector:0.8.1-pg16-bookworm
     environment:
       POSTGRES_DB: nimbus
       POSTGRES_USER: nimbus

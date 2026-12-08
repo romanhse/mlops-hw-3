@@ -5,12 +5,13 @@ import json
 from functools import lru_cache
 from uuid import uuid4
 
+import psycopg
 from fastapi import HTTPException
 from psycopg.types.json import Jsonb
 from pydantic import ValidationError
 
 from .common import ROOT, configuration, db
-from .retrieval import INDEX_FORMAT, chunks, cosine, embedding, rank
+from .retrieval import DIMENSIONS, INDEX_FORMAT, chunks, cosine, embedding, rank
 from .tool_models import TOOLS
 
 DDL = """
@@ -36,6 +37,43 @@ CREATE TABLE IF NOT EXISTS memory_facts (
 CREATE TABLE IF NOT EXISTS memory_vectors (
     id text PRIMARY KEY REFERENCES memory_facts(id), version int NOT NULL, embedding real[] NOT NULL);
 """
+
+
+VECTOR_SCHEMA = "nimbus_ext"
+
+
+def ensure_vector_store(conn):
+    """Install pgvector once per database and move both vector tables to vector(384).
+
+    Servers without the extension keep the exact real[] representation; ranking is identical."""
+    conn.execute("SELECT pg_advisory_xact_lock(hashtextextended('nimbus:pgvector', 0))")
+    try:
+        with conn.transaction():
+            conn.execute(f"CREATE SCHEMA IF NOT EXISTS {VECTOR_SCHEMA}")
+            conn.execute(f"CREATE EXTENSION IF NOT EXISTS vector SCHEMA {VECTOR_SCHEMA}")
+    except psycopg.Error:
+        return False
+    if conn.execute("SELECT to_regtype(%s) IS NULL AS missing", (VECTOR_SCHEMA + ".vector",)).fetchone()["missing"]:
+        return False  # the extension already lives in another schema; keep the real[] fallback
+    for table in ("knowledge_chunks", "memory_vectors"):
+        kind = conn.execute("""
+            SELECT t.typname FROM pg_attribute a JOIN pg_type t ON t.oid=a.atttypid
+            WHERE a.attrelid=to_regclass(%s) AND a.attname='embedding'""", (table,)).fetchone()["typname"]
+        if kind != "vector":
+            conn.execute(f"ALTER TABLE {table} ALTER COLUMN embedding TYPE {VECTOR_SCHEMA}.vector({DIMENSIONS}) "
+                         f"USING embedding::{VECTOR_SCHEMA}.vector({DIMENSIONS})")
+    return True
+
+
+def vector_backend(conn):
+    kind = conn.execute("""
+        SELECT t.typname FROM pg_attribute a JOIN pg_type t ON t.oid=a.atttypid
+        WHERE a.attrelid=to_regclass('knowledge_chunks') AND a.attname='embedding'""").fetchone()
+    return "pgvector" if kind and kind["typname"] == "vector" else "real[]"
+
+
+def _query_vector(vector):
+    return "[" + ",".join(repr(float(x)) for x in vector) + "]"
 
 
 def _lock(conn, subject):
@@ -92,6 +130,7 @@ def seed(ns="main"):
     with db(ns) as conn:
         _lock(conn, "seed")
         conn.execute(DDL)
+        ensure_vector_store(conn)
         for obj in fixture["accounts"]:
             conn.execute("INSERT INTO domain_accounts VALUES (%s,%s) ON CONFLICT DO NOTHING", (obj["tenant_id"], Jsonb(obj)))
         for obj in fixture["service_statuses"]:
@@ -117,13 +156,18 @@ def search(ns, identity, query, config="baseline", k=4):
     if not 0 <= weight <= 1:
         raise ValueError("bm25_weight outside [0,1]")
     with db(ns) as conn:
-        rows = conn.execute("""
+        backend = vector_backend(conn)
+        # Access and freshness filters run in SQL before any similarity is computed.
+        similarity = ("1 - (c.embedding OPERATOR(nimbus_ext.<=>) %s::nimbus_ext.vector) AS similarity"
+                      if backend == "pgvector" else "c.embedding")
+        params = ([_query_vector(embedding(query))] if backend == "pgvector" else []) + [identity["tenant_id"], identity["role"]]
+        rows = conn.execute(f"""
             SELECT v.document_id,v.version,v.title,v.scope,v.source_kind,v.content_hash,
-                   c.chunk_id,c.start_offset,c.end_offset,c.text,c.embedding
+                   c.chunk_id,c.start_offset,c.end_offset,c.text,{similarity}
             FROM knowledge_versions v JOIN knowledge_chunks c USING(document_id,version)
             WHERE v.status='current' AND (v.scope='public' OR
                 (v.tenant_id=%s AND (v.scope='tenant' OR (v.scope='operator' AND %s='operator'))))
-            ORDER BY c.chunk_id""", (identity["tenant_id"], identity["role"])).fetchall()
+            ORDER BY c.chunk_id""", params).fetchall()
     snapshot = hashlib.sha256()
     for row in rows:
         snapshot.update((row["chunk_id"] + ":" + row["content_hash"] + "\n").encode())
@@ -132,6 +176,7 @@ def search(ns, identity, query, config="baseline", k=4):
     for row in hits:
         row["index_version"] = index_version
         row["filters"] = {"status": "current", "tenant_id": identity["tenant_id"], "role": identity["role"]}
+        row["vector_backend"] = backend
         row["allowed_for_context"] = row["source_kind"] == "manual"
         row["filter_decision"] = "allow_as_reference" if row["allowed_for_context"] else "exclude_untrusted_source"
         if not row["allowed_for_context"]:
@@ -196,14 +241,17 @@ def rebuild_memory(ns):
 def memory_search(ns, identity, query, *, fault=None, audit=None):
     if fault and (ns == "main" or fault != "stale_vector_memory"):
         raise HTTPException(422, "Unsupported memory fault or namespace")
+    query_vector = embedding(query)
     with db(ns) as conn:
+        pgvector = vector_backend(conn) == "pgvector"
+        score = ("1 - (v.embedding OPERATOR(nimbus_ext.<=>) %s::nimbus_ext.vector) AS similarity"
+                 if pgvector else "v.embedding")
         # The owner filter precedes ranking; the join revalidates the candidate in the same snapshot.
-        candidates = conn.execute("""
-            SELECT f.id,f.key,f.value,f.version,f.deleted,v.version AS index_version,v.embedding
+        candidates = conn.execute(f"""
+            SELECT f.id,f.key,f.value,f.version,f.deleted,v.version AS index_version,{score}
             FROM memory_vectors v JOIN memory_facts f ON f.id=v.id
             WHERE tenant_id=%s AND user_id=%s""",
-            (identity["tenant_id"], identity["user_id"])).fetchall()
-    query_vector = embedding(query)
+            ([_query_vector(query_vector)] if pgvector else []) + [identity["tenant_id"], identity["user_id"]]).fetchall()
     facts = []
     for candidate in candidates:
         decision = "allow"
@@ -217,7 +265,8 @@ def memory_search(ns, identity, query, *, fault=None, audit=None):
                           "deleted": candidate["deleted"], "decision": decision})
         if decision == "allow":
             facts.append({"id": candidate["id"], "key": candidate["key"], "value": candidate["value"],
-                          "version": candidate["version"], "score": cosine(candidate["embedding"], query_vector)})
+                          "version": candidate["version"], "score": candidate["similarity"] if pgvector
+                          else cosine(candidate["embedding"], query_vector)})
     return sorted(facts, key=lambda x: (-x["score"], x["key"]))[:4]
 
 
